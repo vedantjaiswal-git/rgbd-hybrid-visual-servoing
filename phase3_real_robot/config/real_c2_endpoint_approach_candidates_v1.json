@@ -1,0 +1,24 @@
+{
+  "schema": "c2_endpoint_approach_candidates_v1",
+  "base_execution_profile": {
+    "path": "phase3_real_robot/config/real_c2_execution_optimized_d4_v3.json",
+    "sha256": "cf64318f4ea6c8a84aeec450185b16c38a375c0daec8068d4797a17bdde6ec22"
+  },
+  "execution_settings_unchanged": true,
+  "selected_approach_mm": 40,
+  "generator": {
+    "path": "phase3_real_robot/hybrid/c2_pregrasp_approach.py",
+    "sha256": "2840c07e03ac2953522210bdb92593b025e6e4ed3bea8ffacefbc2ae48588f60"
+  },
+  "selected_candidates": {
+    "green": {
+      "path": "data/phase3_2026-11-02/c2_endpoint_approach_30_35_40_50_v1/green_40mm_candidate.json",
+      "sha256": "13a64f368ecfda5bfb10a21ea45c59c9b33805ac1af8c1d6ad6ccc299494427f"
+    },
+    "red": {
+      "path": "data/phase3_2026-11-02/c2_endpoint_approach_30_35_40_50_v1/red_40mm_candidate.json",
+      "sha256": "7f054f30a604715129b4a2bfc459305b44c7127fd80c845944cb53054d352065"
+    }
+  },
+  "description": "Explicit experimental 40-mm approach-distance reduction from achieved green Trial02 endpoint plus separately declared long-axis visibility translations; no fingertip calibration or robot motion performed"
+}

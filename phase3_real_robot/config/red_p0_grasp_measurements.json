@@ -1,0 +1,54 @@
+{
+  "experiment": "red_P0_c2_grasp",
+  "object_dimensions_m": [
+    0.15,
+    0.05,
+    0.04
+  ],
+  "gripper_opening_m": 0.14,
+  "lens_to_fingertip_vertical_m": 0.145,
+  "engagement_m": 0.02,
+  "ruler_reference": "visible_lens_approximation_not_optical_calibration",
+  "operator_verified_vertical_finger_table_clearance": false,
+  "robot_safety": {
+    "host": "CONFIGURE_AUTHORISED_HOST"
+  },
+  "gripper": {
+    "serial_device": "CONFIGURE_AUTHORISED_SERIAL_DEVICE",
+    "open_feedback_register": 3,
+    "empty_closed_feedback_register": 227,
+    "close_speed_register": 30,
+    "close_force_register": 25,
+    "closure_timeout_s": 5.0,
+    "lift_max_closing_change_counts": 1
+  },
+  "provenance": {
+    "geometry": "Red 150x50x40 mm; EE -Y jaw axis, 140 mm opening and 20 mm engagement are candidates requiring physical confirmation. Full 150 mm body and swept paths must clear.",
+    "optical_tip_candidate": "Historical 154.167897912 mm offset reused after Vedant unchanged-setup confirmation, 2026-11-11. Not a new red calibration.",
+    "grasp_centre": "Same established green contract: accepted C2 image goal, short-axis alignment, projected aperture and operator-confirmed both-finger/swept-path clearance. No numeric EE-to-grasp-centre vector is used by the common vertical descent planner. Red goal displacement is not a gripper offset.",
+    "surface_fit": "Existing shared 5 mm policy; green 6 mm experimental authorization is not transferred.",
+    "lift": "Common reverse descent; established +1 gPO hold allowance. No green +4 allowance.",
+    "ruler": "Historical visible lens offset 0.145 m is recorded only; cannot substitute for optical-tip calibration.",
+    "gripper": "Existing commissioned interface speed30/force25; physical opening and red applicability require confirmation."
+  },
+  "camera_optical_to_lowest_tip_vertical_m": 0.15416789791206797,
+  "camera_optical_to_lowest_tip_source": "Historical blue HOME calibration: data/phase3_2026-11-06/blue_P0_trial09_height_calibration_HOME_01/home_reference.json and height_analysis.json. 2026-11-11 Vedant confirms the mounting and optical-tip setup are the same. Applicability must also hold at the achieved red grasp orientation.",
+  "object": "red",
+  "surface_fit_p95_limit_m": 0.005,
+  "operator_authorized_experimental_descent": false,
+  "jaw_axis_ee": [
+    0.0,
+    -1.0,
+    0.0
+  ],
+  "operator_confirmations": {
+    "jaw_axis_and_50mm_closure": false,
+    "both_fingers_straddle_short_sides": false,
+    "mounting_unchanged": true,
+    "optical_tip_offset_applicable": true,
+    "finger_table_clearance": false,
+    "full_descent_lift_clearance": false,
+    "engagement_20mm_approved": false,
+    "opening_140mm_verified": false
+  }
+}

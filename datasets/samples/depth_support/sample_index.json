@@ -1,0 +1,27 @@
+{
+  "files_included": 4,
+  "depth_arrays": [
+    {
+      "path": "datasets/samples/depth_support/green/depth.npy",
+      "shape": [
+        720,
+        1280
+      ],
+      "dtype": "uint16",
+      "units": "millimetres for registered measured depth; zero indicates missing depth",
+      "values_are_inferred": false
+    },
+    {
+      "path": "datasets/samples/depth_support/red/depth.npy",
+      "shape": [
+        720,
+        1280
+      ],
+      "dtype": "uint16",
+      "units": "millimetres for registered measured depth; zero indicates missing depth",
+      "values_are_inferred": false
+    }
+  ],
+  "source": "Recorded red/green depth comparison, thesis Appendix Figure A.1",
+  "qualification": "RGB-registered measured depth; no synthetic filling. Published filtered-top coverage values use a separate recorded support mask and cannot be recomputed by dividing nonzero depth by the entire image."
+}

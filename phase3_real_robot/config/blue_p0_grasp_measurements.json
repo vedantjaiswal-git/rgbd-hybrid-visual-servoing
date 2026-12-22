@@ -1,0 +1,32 @@
+{
+  "experiment": "blue_P0_ruler_open_loop",
+  "object_dimensions_m": [
+    0.08,
+    0.08,
+    0.04
+  ],
+  "gripper_opening_m": 0.14,
+  "lens_to_fingertip_vertical_m": 0.145,
+  "engagement_m": 0.02,
+  "ruler_reference": "visible_lens_approximation_not_optical_calibration",
+  "operator_verified_vertical_finger_table_clearance": true,
+  "robot_safety": {
+    "host": "CONFIGURE_AUTHORISED_HOST"
+  },
+  "gripper": {
+    "serial_device": "CONFIGURE_AUTHORISED_SERIAL_DEVICE",
+    "open_feedback_register": 3,
+    "empty_closed_feedback_register": 227,
+    "close_speed_register": 30,
+    "close_force_register": 25,
+    "closure_timeout_s": 5.0
+  },
+  "provenance": {
+    "geometry": "Operator-confirmed cube 80x80x40 mm, gripper opening 140 mm, engagement target 20 mm; visible RGB lens-to-fingertip vertical distance rechecked as 150 mm on 2026-11-06, superseding 140 mm.",
+    "gripper": "Commissioned open-close-open feedback 3 -> 227 -> 3; speed30/force25; 115200 8N1 slave9",
+    "ruler": "Same stationary HOME/open140mm: visible RGB lens/table640mm; lowest fingertips/table495mm; difference145mm. Earlier direct visible-lens/tip reading approximately150mm. Optical b is separately derived from fresh tabletop RGB-D and the495mm lowest-tip ruler reading, never substituted from visible-lens difference.",
+    "lift": "Retrace calculated descent to the accepted pre-grasp pose; no independent lift distance"
+  },
+  "camera_optical_to_lowest_tip_vertical_m": 0.15416789791206797,
+  "camera_optical_to_lowest_tip_source": "2026-11-06 same stationary HOME, gripper fully open140mm: ruler lowest tip/table495mm, visible lens/table640mm (difference145mm; earlier direct lens/tip~150mm). Fresh aligned RGB-D tabletop with approved RGB intrinsics and unchanged measured-pose/EE-camera transforms: D=649.167897912mm, b=D-495=154.167897912mm. Evidence: data/phase3_2026-11-06/blue_P0_trial09_height_calibration_HOME_01/home_reference.json and height_analysis.json. 221400 measured tabletop inliers; p95 residual1.521mm; independent tabletop D range649.376..651.013mm. HOME-to-Trial08 gravity-direction change0.316deg (rotation mostly yaw10.450deg); scalar vertical calibration applies to this near-identical vertical approach, not a full contact-frame transform. Optical estimate exceeds visible-lens difference by9.168mm; optical/lens references differ and ruler readings are approximate, not a measured lens-optical transform."
+}

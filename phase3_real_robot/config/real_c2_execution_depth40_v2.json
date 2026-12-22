@@ -1,0 +1,18 @@
+{
+  "name": "c2-d4-legacy-depth40-v2",
+  "approved_goals": {
+    "red": {
+      "path": "data/phase3_2026-11-02/c2_d4_legacy_assumption_depth40_v2/red_c2_metric_candidate.json",
+      "sha256": "3db4dceb0d90fabf5b47682406db37251b8478dac23b49ea007c2dfe226f6774"
+    },
+    "green": {
+      "path": "data/phase3_2026-11-02/c2_d4_legacy_assumption_depth40_v2/green_c2_metric_candidate.json",
+      "sha256": "fc72bed109e2325fd8ec045b8f94adffbb7c08716ec86fad70aad54663def43b"
+    }
+  },
+  "minimum_measured_depth_fraction": 0.4,
+  "maximum_physical_targets": 1,
+  "autonomous_execution": false,
+  "protocol": "live_home_start_single_target_with_existing_terminal_review",
+  "goal_geometry_status": "author_accepted_D4_legacy_empirical_assumption_not_physical_grasp_calibration"
+}

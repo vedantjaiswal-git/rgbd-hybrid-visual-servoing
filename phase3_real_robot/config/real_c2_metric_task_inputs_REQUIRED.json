@@ -1,0 +1,94 @@
+{
+  "description": "REQUIRED physical inputs; null means unknown, never an assumed zero. No motion approval.",
+  "intrinsics": {
+    "fx": 606.3261108398438,
+    "fy": 606.0676879882812,
+    "cx": 636.8777465820312,
+    "cy": 366.11541748046875
+  },
+  "image_size_px": [
+    1280,
+    720
+  ],
+  "physical_camera_calibration": {
+    "path": "data/phase3_2026-09-29/calibration/azure_kinect_720p_nfov_calibration.json",
+    "sha256": "142c1ae59a583773d94369cfc86e606f8b54a0f09c6cdf384e89208fda3c6ce9"
+  },
+  "real_camera_extrinsic": {
+    "path": "phase3_real_robot/config/real_camera_extrinsic.json",
+    "sha256": "184c64174fc6e99b353b7330540c94bf89480219e7545fd3a50752fe0ca9d73b"
+  },
+  "ee_T_tcp": null,
+  "tcp_axis_convention": null,
+  "required_tcp_axis_convention": "+X_approach_+Y_finger_length_+Z_jaw_closure",
+  "top_T_tcp_orientation": [
+    [
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      -1.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "task_geometry": {
+    "minimum_tcp_clearance_m": null,
+    "maximum_tcp_clearance_m": null,
+    "minimum_camera_depth_m": null,
+    "maximum_camera_depth_m": null,
+    "gripper_opening_m": null,
+    "jaw_clearance_each_side_m": null,
+    "task_offset_tcp_m": null,
+    "d4_correction_mode": null
+  },
+  "d4_correction_choices": [
+    "apply_empirical_d4_tcp",
+    "none_already_accounted_for_in_physical_task"
+  ],
+  "recovered_d4_empirical_adjustment": {
+    "source": {
+      "path": "data/phase3_2026-10-08/real_D4_goal_35mm_left_001/goal_candidate.json",
+      "sha256": "80cf519444fe6e4e054648df6f8705e2abdd2befaafd111f88e3effbace04106"
+    },
+    "translation_tcp_m": [
+      5.551115123125783e-17,
+      -1.3877787807814457e-17,
+      0.03500000000000002
+    ],
+    "reference_translation_top_m": [
+      -1.3877787807814457e-17,
+      -0.03500000000000002,
+      -5.551115123125783e-17
+    ],
+    "axis_convention": "+X_approach_+Y_finger_length_+Z_jaw_closure",
+    "physically_calibrated_hand_eye": false
+  },
+  "solver_configuration": {
+    "min_tcp_height_m": 0.25,
+    "max_tcp_height_m": 0.6,
+    "required_margin_px": 10.0,
+    "minimum_corner_depth_m": 0.18,
+    "maximum_bbox_area_ratio": 0.8,
+    "height_step_m": 0.005,
+    "binary_refinement": true,
+    "refinement_tolerance_m": 0.0001
+  },
+  "notes": [
+    "ee_T_tcp maps the grasp midpoint frame into ee_link; explicitly orient its axes as required above.",
+    "top axes: X is short/width, Y is long/length, Z is upward. The task rotation is derived from these conventions.",
+    "Clearance is TCP/grasp-midpoint height above the object top, not camera depth or finger-tip clearance.",
+    "Supply physical depth bounds and jaw opening/side clearance from measurement or reviewed specifications.",
+    "Task offset is a lateral metre vector in TCP axes; first component must be zero.",
+    "Choose D4 correction deliberately: applying it to an already compensated TCP/task would double compensate.",
+    "Solver search bounds are inherited analytical settings, intersected with the explicit physical bounds.",
+    "Uses the existing pinhole image convention; stored Kinect distortion does not trigger undistortion.",
+    "Complete this file with measurement provenance before generating candidates; no C2 execution is enabled."
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "branch": "phase3-real-robot",
+  "inspected_head": "cccee4f88187b5f6b67275791dad1aa784461869",
+  "phase1_reference_commit": "32a69a30ae58c75860b3a5cab1b0c7a8f6453d38",
+  "continuous_campaign_commit": "dda0d7616ba85d79f2040eb32b93bd7e57b74d3f",
+  "authoritative_policy": "phase2_frozen_deployment_policy_v1",
+  "july_one_shot_is_not_A6": true,
+  "sources": {
+    "a6": {
+      "path": "ibvs/dataset_A_v2/scripts/run_phase1_A6_dataset_A_v13_d4_supervisor.py",
+      "sha256": "a595891e71e661bee032312e060e406aa6874d78d09ff846709ffed4b7c20aa3"
+    },
+    "a7": {
+      "path": "ibvs/dataset_A_v2/scripts/run_phase1_A7_dataset_a_a6_endpoint_corner.py",
+      "sha256": "4fbacb35165967c427d8233b39dcb6e022f800fdf6060a15f345c458bce22647"
+    },
+    "a8": {
+      "path": "ibvs/dataset_A_v2/scripts/run_phase1_A8_dataset_a_a6_endpoint_d4_moment.py",
+      "sha256": "f00551241a859f33c7fef4134042ffab8feecf7ee788da6cb4288455b1bb516b"
+    },
+    "engine": {
+      "path": "ibvs/dataset_B_fixed_cuboid/scripts/run_analytical_goal_closed_loop_initializer_dataset_B_v12_strict_instantaneous_completion_experiment.py",
+      "sha256": "6397a38ae09f295c8c8b1355670d85442b50106acb32e5971e22e3a03e24e2c0"
+    },
+    "v13": {
+      "path": "ibvs/dataset_B_fixed_cuboid/scripts/run_analytical_goal_closed_loop_initializer_dataset_B_v13_candidate_supervisor.py",
+      "sha256": "148079ca84dde30515d4b9b76b69548ea939e7e24a33c692f29fd4ec5f08dba4"
+    },
+    "supervisor": {
+      "path": "ibvs/dataset_B_fixed_cuboid/scripts/utils/v13_candidate_supervisor.py",
+      "sha256": "f52ecc0725c40a7c893b19aa40546aa50fe2694eb400cd68e149737019b56536"
+    },
+    "cycle": {
+      "path": "ibvs/dataset_B_fixed_cuboid/scripts/utils/v12_cycle_aware_supervisor.py",
+      "sha256": "5b47a422c6011216a7e139a482e7f5088bc845b4488db885494c6ab249f7903b"
+    },
+    "consistency": {
+      "path": "ibvs/dataset_B_fixed_cuboid/scripts/utils/v12_prediction_consistency_selector.py",
+      "sha256": "f94da1c6107bba24fd9f70fddbbe67039b9f1212c5c504c433a125d9de1ce12d"
+    },
+    "candidate": {
+      "path": "ibvs/dataset_B_fixed_cuboid/scripts/diagnose_sample_0047_controller_aware_handoff_candidates_v1.py",
+      "sha256": "98bdcdff1d21dffdc0a88ae31e32c2125d5d10fc1034e0a818813488c03be193"
+    },
+    "geometry": {
+      "path": "ibvs/dataset_B_fixed_cuboid/scripts/diagnose_sample_0014_geometric_handoff_c2_yaw_correction_v1.py",
+      "sha256": "f2f516cbff69bc531ab5fbd4df511343f3c077c02b7fef1a5176d679e531c5bb"
+    },
+    "initializer": {
+      "path": "ibvs/dataset_A_v2/scripts/run_geometric_open_loop_initializer_sample_0001.py",
+      "sha256": "8e55f4d17eceac053da22571907fd4588b5ce072e4a775aefce5fdce010c0841"
+    },
+    "corner": {
+      "path": "ibvs/dataset_A_v2/scripts/run_learned_alpha075_then_analytical_corner_ibvs_sample_0001.py",
+      "sha256": "33aa47d11e535bb753a06fb2e3a3ee8075df1e2e988ed3cf151b8d2080751937"
+    },
+    "moment": {
+      "path": "ibvs/dataset_A_v2/scripts/run_geometric_selected_then_analytical_moment_ibvs_4d_convergence_sample_0001_v1.py",
+      "sha256": "49982933001493b76eb67e177f86547f24865287a1c7575bd42185981af5f420"
+    },
+    "one_step": {
+      "path": "ibvs/dataset_A_v2/scripts/run_geometric_selected_then_analytical_moment_ibvs_4d_one_step_v1.py",
+      "sha256": "8a5f33ebb26b0ab15397867e49677d9e2a4dc0b78decc84562910ccda73fdf59"
+    },
+    "five_step": {
+      "path": "ibvs/dataset_A_v2/scripts/run_geometric_selected_then_analytical_moment_ibvs_4d_five_step_v1.py",
+      "sha256": "e3b1855153049d5ac8b36f46143dba4d5301e8f3a5f039a83a8af5d83a64fc11"
+    },
+    "diagnostic30": {
+      "path": "ibvs/dataset_A_v2/scripts/run_geometric_selected_then_analytical_moment_ibvs_4d_30_step_diagnostic_v1.py",
+      "sha256": "68eacccaa55c388c29ae61c9695481e44958aec6d3fddfb4f1bc89b33b118d40"
+    },
+    "shadow": {
+      "path": "ibvs/dataset_A_v2/scripts/run_geometric_selected_then_analytical_moment_ibvs_4d_shadow_v1.py",
+      "sha256": "7fb13874d3e4fef716ce96cc4650164c9cec2f0129e327c3faa1351a9abdfebb"
+    },
+    "joint_scale": {
+      "path": "ibvs/dataset_A_v2/scripts/run_decoupled_centroid_area_ibvs_sample_0001_v8_late_plane_normal_control.py",
+      "sha256": "dfd0997fe5d0556a1686892a01327c30d5f9cf270d9d3342f9fa3f56f8f434f9"
+    },
+    "setter": {
+      "path": "ibvs/dataset_A_v2/scripts/run_learned_coarse_goal_pose_sample_0001.py",
+      "sha256": "9b553afb74724713b6776cd28966054420aa4e21456b9b7fb1271e9ed1f0428a"
+    },
+    "d4": {
+      "path": "ibvs/dataset_A_v2/scripts/utils/d4_edge_moment_ibvs.py",
+      "sha256": "040c493d30365b7f03c7883beb1cc52acdc5d5a9159385687419d7783f1f0626"
+    },
+    "interaction": {
+      "path": "ibvs/dataset_A_v2/scripts/utils/analytical_moment_interaction_matrix.py",
+      "sha256": "b3c093fe726443dbc46df754ada887fdbe905d5569f1ca3e8f25c1ca4bb101f9"
+    },
+    "control": {
+      "path": "ibvs/dataset_A_v2/scripts/utils/moment_ibvs_controller.py",
+      "sha256": "23bc5f61ec8b47a031a928199e40d879fe3d2acf6209b53800054879e249eb55"
+    },
+    "features": {
+      "path": "ibvs/dataset_A_v2/scripts/utils/moment_visual_features.py",
+      "sha256": "368e293a2d830a5c857ca28f260c1ef0d122b0321eb2bd607252e8646f0ee921"
+    },
+    "depth": {
+      "path": "ibvs/dataset_B_fixed_cuboid/scripts/validate_moment_ibvs_on_dataset_B_observations.py",
+      "sha256": "5e4fd070df9b83b8ee2358005baee536cbe6bd62130dcc7418f8effae98d2528"
+    },
+    "routing": {
+      "path": "ibvs/phase2_same_class_generalization/scripts/phase2_policy_v1.py",
+      "sha256": "b45e8266c51f1d6bde33baa2f9dfe97e0cb4fa310420d11a35f2a387e9f265db"
+    },
+    "deployment": {
+      "path": "ibvs/phase2_same_class_generalization/configs/phase2_frozen_policy_v1.json",
+      "sha256": "e5b82ed87dec8d11a80d0bc968391929fc77160805d66d7222c5f9ba5649333f"
+    },
+    "continuous": {
+      "path": "ibvs/phase2_same_class_generalization/scripts/run_phase2_continuous_live_pipeline_v1.py",
+      "sha256": "47aa16f78be390750bfb4264dc7f434f7c3bddc0be52ec7b0ab394ce51ccdf73"
+    },
+    "local_entry": {
+      "path": "ibvs/phase2_same_class_generalization/scripts/run_phase2_local_moment_from_endpoint_v1.py",
+      "sha256": "ee0a8564540794ac2d3a0f10c7faff226b536dc940015792ccb530193961f8f0"
+    },
+    "goal_reference": {
+      "path": "ibvs/dataset_A_v2/scripts/run_geometric_selected_then_analytical_corner_ibvs_geometry_adaptive_goal_v1.py",
+      "sha256": "c187b18cdc33860cfeafbb5b416f4b1acceaebb3de028b39aa164a17848ef6e9"
+    },
+    "goal_solver": {
+      "path": "ibvs/dataset_A_v2/scripts/utils/geometry_adaptive_visual_goal.py",
+      "sha256": "08c65e64adda2e4cec7310083c623bb63acafc881533ea705a7e3c35b5a60fca"
+    }
+  },
+  "last_modification": {
+    "a6": "dda0d7616ba85d79f2040eb32b93bd7e57b74d3f 2026-09-22T18:25:58+02:00 Implement continuous Phase 2 handoff and launch v5 evaluation",
+    "a7": "341c00bc8e21b5c853fa6dbfc6022b757b2f9e9d 2026-09-16T16:34:35+02:00 Freeze corrected Dataset A A6/A7 results and add D4 Phase-1 controllers",
+    "a8": "dda0d7616ba85d79f2040eb32b93bd7e57b74d3f 2026-09-22T18:25:58+02:00 Implement continuous Phase 2 handoff and launch v5 evaluation",
+    "engine": "dda0d7616ba85d79f2040eb32b93bd7e57b74d3f 2026-09-22T18:25:58+02:00 Implement continuous Phase 2 handoff and launch v5 evaluation",
+    "v13": "d5d88872bb71fbe0804bda1e723662ce2807ca5e 2026-08-21T17:40:49+02:00 Consolidate v13 candidate supervisor and sample0014 diagnostics",
+    "supervisor": "d5d88872bb71fbe0804bda1e723662ce2807ca5e 2026-08-21T17:40:49+02:00 Consolidate v13 candidate supervisor and sample0014 diagnostics",
+    "cycle": "c75f41dc1605fecca20188d6559568f666351341 2026-08-17T15:51:52+02:00 Add v12 stagnation and prediction-consistency diagnostics",
+    "consistency": "c75f41dc1605fecca20188d6559568f666351341 2026-08-17T15:51:52+02:00 Add v12 stagnation and prediction-consistency diagnostics",
+    "candidate": "94b93f0fa2bd9c86ffefa1a72b375f845723c535 2026-08-06T17:13:23+02:00 Add controller-aware handoff studies and closed-loop initializer development",
+    "geometry": "94b93f0fa2bd9c86ffefa1a72b375f845723c535 2026-08-06T17:13:23+02:00 Add controller-aware handoff studies and closed-loop initializer development",
+    "initializer": "4abbc4b3a1c0b730bd2d9040b1d38255a1f327fe 2026-07-23T15:27:22+02:00 Add Dataset B fixed-cuboid baseline and evaluation",
+    "corner": "4abbc4b3a1c0b730bd2d9040b1d38255a1f327fe 2026-07-23T15:27:22+02:00 Add Dataset B fixed-cuboid baseline and evaluation",
+    "moment": "dda0d7616ba85d79f2040eb32b93bd7e57b74d3f 2026-09-22T18:25:58+02:00 Implement continuous Phase 2 handoff and launch v5 evaluation",
+    "one_step": "280cb7d7fa99366b92f572cf60ec8db99f7e7c8c 2026-07-27T18:23:09+02:00 Add analytical 4-DOF moment IBVS and staged entry validation",
+    "five_step": "280cb7d7fa99366b92f572cf60ec8db99f7e7c8c 2026-07-27T18:23:09+02:00 Add analytical 4-DOF moment IBVS and staged entry validation",
+    "diagnostic30": "280cb7d7fa99366b92f572cf60ec8db99f7e7c8c 2026-07-27T18:23:09+02:00 Add analytical 4-DOF moment IBVS and staged entry validation",
+    "shadow": "280cb7d7fa99366b92f572cf60ec8db99f7e7c8c 2026-07-27T18:23:09+02:00 Add analytical 4-DOF moment IBVS and staged entry validation",
+    "joint_scale": "1c56cef0d675343a747f3a4d2d350c0f363a3a4d 2026-06-18T16:26:17+02:00 Add shape and corner-based IBVS diagnostics",
+    "setter": "3d74ca81195bfea9370ddfe91e5023a1d9dc9f88 2026-07-14T17:16:26+02:00 Optimize analytical IBVS settling and validate samples 11-20",
+    "d4": "341c00bc8e21b5c853fa6dbfc6022b757b2f9e9d 2026-09-16T16:34:35+02:00 Freeze corrected Dataset A A6/A7 results and add D4 Phase-1 controllers",
+    "interaction": "280cb7d7fa99366b92f572cf60ec8db99f7e7c8c 2026-07-27T18:23:09+02:00 Add analytical 4-DOF moment IBVS and staged entry validation",
+    "control": "280cb7d7fa99366b92f572cf60ec8db99f7e7c8c 2026-07-27T18:23:09+02:00 Add analytical 4-DOF moment IBVS and staged entry validation",
+    "features": "280cb7d7fa99366b92f572cf60ec8db99f7e7c8c 2026-07-27T18:23:09+02:00 Add analytical 4-DOF moment IBVS and staged entry validation",
+    "depth": "280cb7d7fa99366b92f572cf60ec8db99f7e7c8c 2026-07-27T18:23:09+02:00 Add analytical 4-DOF moment IBVS and staged entry validation",
+    "routing": "2cb03bb0560a7ae865658e54ebb4cc59ed25aabf 2026-09-21T16:45:47+02:00 Freeze Phase 2 random FOV-safe dataset before evaluation",
+    "deployment": "2cb03bb0560a7ae865658e54ebb4cc59ed25aabf 2026-09-21T16:45:47+02:00 Freeze Phase 2 random FOV-safe dataset before evaluation",
+    "continuous": "d1a31b23c7ec8aed33e712f2b4176c08ebbaed63 2026-09-23T16:46:14+02:00 Fix Phase 2 continuous handoff terminal state normalization",
+    "local_entry": "dda0d7616ba85d79f2040eb32b93bd7e57b74d3f 2026-09-22T18:25:58+02:00 Implement continuous Phase 2 handoff and launch v5 evaluation",
+    "goal_reference": "4abbc4b3a1c0b730bd2d9040b1d38255a1f327fe 2026-07-23T15:27:22+02:00 Add Dataset B fixed-cuboid baseline and evaluation",
+    "goal_solver": "4abbc4b3a1c0b730bd2d9040b1d38255a1f327fe 2026-07-23T15:27:22+02:00 Add Dataset B fixed-cuboid baseline and evaluation"
+  },
+  "a7_configuration_evidence": {
+    "path": "ibvs/benchmark_phase1/analysis/A7_dataset_A_after_A6_2026-09-16_FINAL_FREEZE/A7_dataset_A_freeze_summary.json",
+    "sha256": "b5b9dffa42dc60955a09dc56e288418dc729481284601ab93f6434d165fa2793"
+  },
+  "public_release_derivative": {
+    "original_repository_revision": "5b921a8560f87f31ae826b9cb69a2b00301e5867",
+    "reason": "Only portability/sanitisation transformations; original hashes retained in provenance/source_inventory.csv",
+    "licensing": "pending author/institute/third-party review"
+  }
+}

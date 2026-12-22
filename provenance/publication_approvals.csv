@@ -1,0 +1,7 @@
+id,material,status,required_decision
+software,Authored research software,APPROVED,Author selected MIT on 2026-12-22; third-party material excepted
+research-content,Authored documentation figures photographs measurements and samples,APPROVED,Author selected CC BY 4.0 on 2026-12-22; third-party elements excepted
+robotiq-adaptation,Included RTU register/layout adaptation,REVIEW_REQUIRED,Upstream Robotiq BSD-3 notice retained; match exact installed baseCModel source notice and modifications
+simulation-screenshots,Rendered simulation research images,APPROVED,Author-authorised research output inclusion; no raw vendor assets; underlying rights reserved; NVIDIA output/runtime distinction documented
+external-models,Models meshes scenes and installed drivers not bundled,NOT_APPLICABLE,External runtime dependencies; assess licences if redistribution is proposed later
+institutional-origin,Ordinary authored institute-based research,NOT_APPLICABLE,No specific embargo or restrictive agreement identified; origin alone is not a restriction

@@ -1,0 +1,42 @@
+{
+  "frame_parent": "ee_link",
+  "frame_child": "camera_3d_link_optical",
+  "source": "lab ur10 camera_3d.urdf.xacro",
+  "status": "empirically_corrected_physical_lab_transform",
+  "ee_T_camera_optical": [
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.129
+    ],
+    [
+      -1.0,
+      0.0,
+      0.0,
+      -0.0015
+    ],
+    [
+      0.0,
+      -1.0,
+      0.0,
+      0.072
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "notes": [
+    "Physical Azure Kinect mounting transform from the lab robot description.",
+    "The physical mount is fixed to the UR10.",
+    "The camera-retaining screw was tightened on 2026-09-29.",
+    "This replaces the frozen simulation TCP-to-camera translation for real-robot execution.",
+    "Frozen simulation code is not modified.",
+    "2026-10-05: optical-frame rotation corrected from identity using controlled real-robot EE-axis response experiments.",
+    "Empirical signed-axis mapping: camera +X -> EE -Y; camera +Y -> EE -Z; camera +Z -> EE +X.",
+    "Translation retained unchanged from nominal physical lab transform."
+  ]
+}

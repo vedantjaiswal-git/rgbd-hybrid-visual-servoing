@@ -1,0 +1,9 @@
+{
+  "source": "Submitted thesis, Tables 5.2 and 5.3, printed pp. 56; defence slides 28-30 and B07",
+  "configurations": 100,
+  "a6_strict_completions": 90,
+  "a8_admissions": 10,
+  "numerical_acceptances": 93,
+  "reported_operational_successes": 97,
+  "operational_label_scope": "Written adjudication; included raw JSON-derived operational fields are not a complete per-case manual label set"
+}

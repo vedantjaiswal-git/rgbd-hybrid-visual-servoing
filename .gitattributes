@@ -1,0 +1,8 @@
+# Preserve source/evidence bytes across platforms: provenance hashes are byte-level.
+# Automatic newline conversion would invalidate frozen manifests after checkout.
+* -text
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.pdf binary
+*.npy binary

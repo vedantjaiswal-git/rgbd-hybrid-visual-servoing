@@ -1,0 +1,4 @@
+# Table reproduction needs only the standard library.
+numpy>=1.24,<3
+# Optional image/feature modules in a compatible environment:
+# opencv-python>=4.2,<5

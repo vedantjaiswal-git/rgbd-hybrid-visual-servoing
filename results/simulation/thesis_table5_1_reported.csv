@@ -1,0 +1,17 @@
+family,architecture,centroid_px_mean,centroid_px_median,area_percent_mean,area_percent_median,orientation_deg_mean,orientation_deg_median,source
+cube,A1,32.43,8.97,10.33,4.01,1.58,0.00,Submitted thesis Table 5.1; reported rounded values
+cube,A2,22.64,2.95,5.03,1.18,0.91,0.00,Submitted thesis Table 5.1; reported rounded values
+cube,A3,81.74,76.61,30.18,30.30,20.44,19.37,Submitted thesis Table 5.1; reported rounded values
+cube,A4,21.31,11.53,8.80,2.58,4.51,0.80,Submitted thesis Table 5.1; reported rounded values
+cube,A5,33.12,4.21,7.23,0.69,8.36,0.00,Submitted thesis Table 5.1; reported rounded values
+cube,A6,6.40,6.17,9.30,8.60,2.51,1.94,Submitted thesis Table 5.1; reported rounded values
+cube,A7,6.37,6.04,5.65,5.91,1.21,1.31,Submitted thesis Table 5.1; reported rounded values
+cube,A8,3.50,2.61,1.17,1.29,0.25,0.00,Submitted thesis Table 5.1; reported rounded values
+cuboid,A1,34.63,8.44,13.18,4.58,5.24,0.72,Submitted thesis Table 5.1; reported rounded values
+cuboid,A2,32.03,4.60,3.16,1.48,0.61,0.16,Submitted thesis Table 5.1; reported rounded values
+cuboid,A3,175.92,178.30,21.25,19.40,22.30,19.52,Submitted thesis Table 5.1; reported rounded values
+cuboid,A4,23.80,8.26,3.70,1.83,4.56,1.40,Submitted thesis Table 5.1; reported rounded values
+cuboid,A5,20.00,5.46,1.57,0.90,1.31,0.48,Submitted thesis Table 5.1; reported rounded values
+cuboid,A6,6.42,6.01,8.86,8.15,2.67,3.65,Submitted thesis Table 5.1; reported rounded values
+cuboid,A7,6.22,5.73,6.43,6.12,1.53,1.42,Submitted thesis Table 5.1; reported rounded values
+cuboid,A8,4.65,3.04,1.36,1.22,0.37,0.27,Submitted thesis Table 5.1; reported rounded values

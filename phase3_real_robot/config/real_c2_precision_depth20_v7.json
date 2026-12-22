@@ -1,0 +1,96 @@
+{
+  "name": "c2-d4-optimized-precision-depth20-v7",
+  "source_validated_D4_run": {
+    "path": "data/phase3_2026-10-30/2026-10-30_P2_right_blue_D4_original_segmentation_trial01/run_config.json",
+    "sha256": "e7281fbb10c2fdd72d433ebb42d451bf6badeb81217ea46fd35f87336a7f6e45"
+  },
+  "source_D4_result": {
+    "path": "data/phase3_2026-10-30/2026-10-30_P2_right_blue_D4_original_segmentation_trial01/summary.json",
+    "sha256": "d7b8cf6aaf1d129f5ea12fc0a01b08ea2c51a946505750536d507b518c6250d2"
+  },
+  "settings": {
+    "controller": "phase2",
+    "require_home": true,
+    "runtime_optimization_profile": "approved-expanded-036",
+    "trajectory_speed_ceiling": 0.25,
+    "a8_max_joint_step_rad": 0.036,
+    "a8_gain_mode": "adaptive-018",
+    "max_physical_targets": 0,
+    "a6_prediction_mode": "completed-c2-mask",
+    "a6_min_trajectory_duration_s": 0.5,
+    "trajectory_timing_profile": "tracking-aware-p5",
+    "trajectory_path_tolerance_profile": "experimental-elbow-020",
+    "a8_depth_profile": "real-80-supervised",
+    "a8_min_measured_depth_pct": 20.0,
+    "a8_min_depth_fraction_pct": 20.0,
+    "a8_experimental_depth_40": false,
+    "a8_experimental_depth_45": false,
+    "a8_precision_pregrasp_5": true,
+    "a8_convergence_policy": "operational-pregrasp",
+    "camera_acquisition": "persistent",
+    "validation_projection": "batched",
+    "p2_blue_segmentation_v2": false,
+    "perception_profile": "C2"
+  },
+  "local_controller_maximum_updates": 300,
+  "approved_goals": {
+    "green": {
+      "path": "data/phase3_2026-11-02/c2_green_trial04_closer_10_20mm_v1/green_20mm_candidate.json",
+      "sha256": "e8dafe0235fd3d103ad79b8efcd6cc2ae30ee482d6688d016dfe6c9459080093"
+    }
+  },
+  "autonomous_execution": true,
+  "maximum_physical_targets": 0,
+  "minimum_measured_depth_fraction": 0.2,
+  "geometry_differences": [
+    "C2 PCA modulo 180 degrees, not D4 edge harmonic",
+    "Completed C2 mask uses the same planar projection mathematics; raw depth remains unchanged",
+    "C2 measured-plane interaction check replaces the D4 edge-row consistency check",
+    "C2 perception failures remain fail-closed; D4 blue-specific association recovery is not transferred"
+  ],
+  "source_D4_local_controller": {
+    "path": "ibvs/dataset_A_v2/scripts/run_phase1_A8_dataset_a_a6_endpoint_d4_moment.py",
+    "sha256": "fbae20e0d68d0979c1e321dda8d95a3ecacef78d7dfd48b2cf412b88b4411489"
+  },
+  "interaction_condition_max": 100.0,
+  "source_execution_profile": {
+    "path": "phase3_real_robot/config/real_c2_execution_optimized_d4_v3.json",
+    "sha256": "cf64318f4ea6c8a84aeec450185b16c38a375c0daec8068d4797a17bdde6ec22"
+  },
+  "precision_first": true,
+  "source_success_and_depth_evidence": [
+    {
+      "path": "data/phase3_2026-11-02/green_C2_optimized_d4_v3_autonomous_trial02/summary.json",
+      "sha256": "4f767847009c334b2bb81cd3da5cf4b0c9ffccc389a3680912459ef8cbf372af"
+    },
+    {
+      "path": "data/phase3_2026-11-02/green_C2_optimized_d4_v3_autonomous_trial03/summary.json",
+      "sha256": "980063325c93fef2ad9bb2b80979708ca439743b7cd24bae096fbbcbc9e5952a"
+    },
+    {
+      "path": "data/phase3_2026-11-02/green_C2_optimized_precision_depth35_trial04/summary.json",
+      "sha256": "b9e4a30f448b72e89edd933341fa1120b89ba1d48e6c73bd4e8d0a533f548b0a"
+    },
+    {
+      "path": "data/phase3_2026-11-02/green_C2_optimized_precision_depth30_closer20_trial05/summary.json",
+      "sha256": "847cbef251e4969e4706e0aaa988eb4a16770a07eb3ba96d885458987407cff0"
+    },
+    {
+      "path": "data/phase3_2026-11-02/green_C2_optimized_precision_depth25_closer20_trial06/summary.json",
+      "sha256": "8772ec418573c66d14c16af36bc0a716dc7fa071af9bd5201685993a40bae08b"
+    }
+  ],
+  "coverage_evidence_limitation": "Guarded experimental 20% floor. Actual Trial06 final coverage 23.548%; upper-half depth support almost absent. Spatial/vertical split fits expose 8-10 mm upper-corner depth uncertainty, while tested interaction conditions and control directions remain stable. This does not validate upper-surface depth or physical operation at 20%.",
+  "source_precision35_profile": {
+    "path": "phase3_real_robot/config/real_c2_precision_depth35_v4.json",
+    "sha256": "bacee90c2a0fb687fdcdb062fa27379f1da92091abf0068a754aff65f83ae4c7"
+  },
+  "source_precision30_profile": {
+    "path": "phase3_real_robot/config/real_c2_precision_depth30_v5.json",
+    "sha256": "0339fdaf6ebe116225b877990500004b2d1f3dc32a8521825eb9e147e194956f"
+  },
+  "source_precision25_profile": {
+    "path": "phase3_real_robot/config/real_c2_precision_depth25_v6.json",
+    "sha256": "2b855912d767b6280fc74096b42ad824e4e367e7aba32e761a413713000eaa87"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "commit": "4562fc51018b280e8dd67b6b79a905087178441b",
+  "parent": "7ae82b5cdb4d95fb8d50c6d7ca3c9d7edddc5cac",
+  "author_name": "Vedant Jaiswal",
+  "author_date": "2026-10-30T15:33:59+01:00",
+  "committer_name": "Vedant Jaiswal",
+  "committer_date": "2026-10-30T15:33:59+01:00",
+  "subject": "Archive P3 Jacobian-17 experiment profile and offline regressions",
+  "metadata_fields_omitted": [
+    "author_email",
+    "committer_email"
+  ],
+  "experimental_branch": "experimental-p3-jacobian17-commissioning",
+  "final_branch": "phase3-real-robot",
+  "final_head": "31bb80cc39d0b51688d7f62897f6dd3da5624981",
+  "parent_retained_remote_tracking_refs": [
+    "origin/phase3-real-robot"
+  ],
+  "remote_server_contacted": false,
+  "original_commit_reconstructible_from_patch_alone": false,
+  "explanation": "Patch reproduces exact nine-file tree delta. A snapshot/patch omits original author contact metadata and history; the original commit object is retained in the withheld bundle."
+}

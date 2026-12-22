@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "Please cite the thesis and identify the reviewed software revision."
+title: "RGB-D Hybrid Visual Servoing for Robotic Grasping"
+type: software
+version: 0.1.0-rc.1
+license: MIT
+authors:
+  - family-names: Jaiswal
+    given-names: Vedant Vinod
+    affiliation: Technische Universität Dortmund
+keywords:
+  - image-based visual servoing
+  - RGB-D perception
+  - robotic grasping
+  - hybrid control
+preferred-citation:
+  type: thesis
+  title: "An RGB-D-Based Hybrid Visual Servoing Framework for Object Grasping with an Eye-in-Hand Robot"
+  authors:
+    - family-names: Jaiswal
+      given-names: Vedant Vinod
+  year: 2026
+  institution:
+    name: Technische Universität Dortmund

@@ -1,0 +1,9 @@
+family,length_m,width_m,height_m,n,a6_strict_completions,a8_admissions,numerical_acceptances,reported_operational_successes,source
+cube,0.075,0.075,0.075,13,8,5,9,13,Submitted thesis Table 5.3; defence B07; reported manual operational totals
+cube,0.0875,0.0875,0.0875,13,12,1,13,13,Submitted thesis Table 5.3; defence B07; reported manual operational totals
+cube,0.1125,0.1125,0.1125,12,10,2,11,11,Submitted thesis Table 5.3; defence B07; reported manual operational totals
+cube,0.125,0.125,0.125,12,12,0,12,12,Submitted thesis Table 5.3; defence B07; reported manual operational totals
+cuboid,0.15,0.05,0.04,13,13,0,13,13,Submitted thesis Table 5.3; defence B07; reported manual operational totals
+cuboid,0.09,0.05,0.04,13,13,0,13,13,Submitted thesis Table 5.3; defence B07; reported manual operational totals
+cuboid,0.15,0.07,0.04,12,11,1,11,11,Submitted thesis Table 5.3; defence B07; reported manual operational totals
+cuboid,0.1,0.04,0.04,12,11,1,11,11,Submitted thesis Table 5.3; defence B07; reported manual operational totals

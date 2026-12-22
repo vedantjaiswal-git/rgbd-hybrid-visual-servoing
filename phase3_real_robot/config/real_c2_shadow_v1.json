@@ -1,0 +1,22 @@
+{
+  "name": "frozen-c2-shadow",
+  "baseline_commit": "7ae82b5cdb4d95fb8d50c6d7ca3c9d7edddc5cac",
+  "objects": {
+    "red": {"object_dimensions_m": [0.15, 0.05, 0.04]},
+    "green": {"object_dimensions_m": [0.12, 0.05, 0.04]}
+  },
+  "dimension_source": "Operator-confirmed physical measurements, 2026-10-30",
+  "required_arguments": {
+    "controller": "phase2", "require_home": true, "max_physical_targets": 1,
+    "a6_prediction_mode": "valid-depth-hull", "a8_depth_profile": "frozen-90",
+    "a8_max_joint_step_rad": 0.008, "a8_gain_mode": "frozen", "a8_convergence_policy": "frozen-strict",
+    "a8_precision_pregrasp_5": false, "a8_experimental_depth_40": false, "a8_experimental_depth_45": false,
+    "a8_min_measured_depth_pct": null, "a8_min_depth_fraction_pct": null,
+    "trajectory_speed_ceiling": 0.018, "a6_min_trajectory_duration_s": 0.5,
+    "trajectory_timing_profile": "quintic-default", "trajectory_path_tolerance_profile": "standard-015",
+    "runtime_optimization_profile": null, "p2_blue_segmentation_v2": false
+  },
+  "jacobian_condition_max": 15.0,
+  "robot_jacobian_rank": 6,
+  "physical_execution_enabled": false
+}

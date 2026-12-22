@@ -1,0 +1,75 @@
+{
+  "description": "Required measured/reviewed inputs. Null is unknown, never zero. Template cannot enable motion.",
+  "lens_measurement": {
+    "lens_to_tip_vertical_m": 0.14,
+    "source": "Operator ruler measurement to visible lens reference; not automatically optical centre",
+    "uncertainty_m": null,
+    "optical_center_reference_resolved": false,
+    "reference_correction_error_bound_m": null
+  },
+  "geometry": {
+    "object": "blue",
+    "provenance": {"kind": "measured", "method": null, "date": null, "reference": null, "uncertainty_m": null},
+    "object_dimensions_m": [0.08, 0.08, 0.04],
+    "object_dimensions_provenance": {"kind": "measured", "method": null, "date": null, "reference": null, "uncertainty_m": null},
+    "jaw_axis_ee": null,
+    "opening_m": null,
+    "side_clearance_each_m": null,
+    "maximum_jaw_alignment_error_deg": null,
+    "engagement_m": 0.02,
+    "maximum_engagement_m": null,
+    "maximum_approach_m": null,
+    "minimum_table_clearance_m": null,
+    "table_plane_base": {
+      "normal": [0, 0, 1], "d_m": null,
+      "provenance": {"kind": "measured", "method": null, "date": null, "reference": null, "uncertainty_m": null}
+    },
+    "fingers": [
+      {"name": "left", "contact_point_ee_m": null, "envelope_min_ee_m": null, "envelope_max_ee_m": null},
+      {"name": "right", "contact_point_ee_m": null, "envelope_min_ee_m": null, "envelope_max_ee_m": null}
+    ]
+  },
+  "closure_swept_fingers": [
+    {"name": "left", "envelope_min_ee_m": null, "envelope_max_ee_m": null},
+    {"name": "right", "envelope_min_ee_m": null, "envelope_max_ee_m": null}
+  ],
+  "closed_fingers": [
+    {"name": "left", "envelope_min_ee_m": null, "envelope_max_ee_m": null},
+    {"name": "right", "envelope_min_ee_m": null, "envelope_max_ee_m": null}
+  ],
+  "depth_quality": {
+    "maximum_corner_extrapolation_px": null,
+    "maximum_design_condition": null,
+    "maximum_residual_p95_m": null,
+    "maximum_model_disagreement_m": null,
+    "surface_error_bound_m": null,
+    "mount_error_bound_m": null
+  },
+  "workspace_review": {
+    "reviewer": null, "evidence": null,
+    "finger_free_volume_base_m": null,
+    "full_arm_camera_cables_clear": false,
+    "closure_sweep_clear": false,
+    "scene_unchanged": false
+  },
+  "limits": {
+    "waypoint_spacing_m": 0.00475,
+    "maximum_lateral_error_m": null,
+    "maximum_orientation_error_deg": null
+  },
+  "lift_distance_m": null,
+  "maximum_lift_m": null,
+  "robot_safety": {"host": null, "protocol": "Passive secondary 30002 robot-mode flags; never command socket"},
+  "gripper": {
+    "model": "Robotiq 2F-140",
+    "physical_label_confirmed": false,
+    "serial_device": null,
+    "exclusive_device_ownership_confirmed": false,
+    "opening_calibration": null,
+    "opening_error_bound_m": null,
+    "close_speed_register": null,
+    "close_force_register": null,
+    "grasp_width_tolerance_m": null,
+    "closure_timeout_s": 5.0
+  }
+}
