@@ -13,6 +13,8 @@ are not copied into this portfolio. The thesis/deck guide the scientific narrati
 historical development notes do not override their final results.
 
 [publication_approvals.csv](publication_approvals.csv) records the author's MIT /
-CC BY decision and the specific installed-source provenance check still open. It does not
-infer restrictions merely from institutional origin. Validator outputs and local
+CC BY decision and the scoped Robotiq retention assessment. Exact historical
+installed-source identity remains unverified; it is not represented as a verified
+upstream match or an automatic restriction on the current adapter. The register
+does not infer restrictions merely from institutional origin. Validator outputs and local
 execution logs go to ignored `build/`; they are not part of the public narrative.

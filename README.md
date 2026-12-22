@@ -9,9 +9,9 @@ An eye-in-hand RGB-D framework for precise pre-grasp positioning of known cuboid
 **MSc research portfolio · 2026 · local release candidate `0.1.0-rc.1`**
 
 Authored software: [MIT](LICENSE). Authored documentation, figures and data:
-[CC BY 4.0](LICENSE-CONTENT.md). The complete bundle has one specific
-[third-party provenance check](docs/publication_and_licensing.md) before publication;
-the research remains included. No remote publication has been performed.
+[CC BY 4.0](LICENSE-CONTENT.md). The Robotiq adapter is retained with
+[qualified third-party attribution](THIRD_PARTY_NOTICES.md); its exact historical
+installed-source identity remains unverified. No remote publication has been performed.
 
 <table>
 <tr><td><img src="media/real_robot/green_home.png" width="210" alt="Original initial physical configuration"></td><td><img src="media/real_robot/green_pregrasp.png" width="210" alt="Achieved precision pre-grasp"></td><td><img src="media/real_robot/green_lift.png" width="210" alt="Recorded physical grasp and lift"></td></tr>
