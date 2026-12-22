@@ -2,6 +2,8 @@ cff-version: 1.2.0
 message: "Please cite the thesis and identify the reviewed software revision."
 title: "RGB-D Hybrid Visual Servoing for Robotic Grasping"
 type: software
+repository-code: "https://github.com/vedantjaiswal-git/rgbd-hybrid-visual-servoing"
+url: "https://github.com/vedantjaiswal-git/rgbd-hybrid-visual-servoing"
 version: 0.1.0-rc.1
 license: MIT
 authors:

@@ -18,3 +18,12 @@ installed-source identity remains unverified; it is not represented as a verifie
 upstream match or an automatic restriction on the current adapter. The register
 does not infer restrictions merely from institutional origin. Validator outputs and local
 execution logs go to ignored `build/`; they are not part of the public narrative.
+
+## Public repository status
+
+The source is [public on GitHub](https://github.com/vedantjaiswal-git/rgbd-hybrid-visual-servoing).
+The existing private-source identities and transformations above remain historical
+provenance; they are not assertions that GitHub publication is still pending.
+RST/institutional publication remains pending, and no DOI is recorded. The exact
+historical installed Robotiq source remains unverified despite public source
+publication. See [publication scope](../docs/publication_and_licensing.md).

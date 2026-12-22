@@ -1,5 +1,25 @@
 # Changelog
 
+## Unreleased — professional thesis presentation
+
+- Establish the Master's thesis identity, official submitted title, academic
+  context, technical contributions and recruiter/engineer navigation in README.
+- Correct current publication status: GitHub is public; RST/institutional
+  publication and DOI registration remain separate pending steps.
+- Keep standard MIT text in LICENSE, with unchanged software/content/third-party
+  scope documented separately for clearer GitHub licence recognition.
+- Configure portable Python 3.10 / 3.12 CI without simulator or hardware access.
+- Prepare draft v1.0.0 research-snapshot notes and GitHub description/topics.
+- Preserve research algorithms, frozen controllers, measurements and figures.
+
+## GitHub publication — 22 December 2026
+
+The source repository became public at
+[vedantjaiswal-git/rgbd-hybrid-visual-servoing](https://github.com/vedantjaiswal-git/rgbd-hybrid-visual-servoing).
+Initial source commit: `686f375e38dde5f87e84745ddf57f7aed37404be`;
+qualified Robotiq attribution: `10f6db94109a92605e27a6ac15da0d17815bf464`.
+These public commits are not an issued versioned release or DOI.
+
 ## 0.1.0-rc.1 — local research portfolio, 22 December 2026
 
 - Preserved the existing simulation and physical UR10 implementation, figures,
@@ -16,4 +36,6 @@
   and narrowed publication questions to specific included material.
 - Prepared an independent initial Git history without private source history.
 
-No fresh hardware/simulator campaign or remote publication was performed.
+Historical preparation-stage statement: no fresh hardware/simulator campaign or
+remote publication was performed during that preparation. GitHub publication
+subsequently occurred as recorded above.

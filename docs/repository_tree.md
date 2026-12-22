@@ -22,6 +22,7 @@ duplicating algorithms.
 | `datasets/` | Representative measured RGB-D and data availability |
 | `docs/` | Methodology, architecture, experiments, setup and limitations |
 | `environment/` | Portable requirements and recorded platform versions |
+| `.github/workflows/` | Portable Python CI; no simulator or hardware execution |
 | `tests/`, `scripts/` | Portable tests, reproduction, environment check and validator |
 | `historical/jacobian17/` | Isolated experimental snapshot and parent context |
 | `provenance/`, `LICENSES/` | Source identities, licence scope and third-party notices |
@@ -30,3 +31,6 @@ Root entry points: [README](../README.md), [citation](../CITATION.cff),
 [MIT software licence](../LICENSE), [content licence](../LICENSE-CONTENT.md),
 [third-party notices](../THIRD_PARTY_NOTICES.md), [package metadata](../pyproject.toml).
 Generated `build/`, local environments/configuration and Git internals are omitted.
+
+Presentation/release documents: [draft v1.0.0 notes](release_notes_v1.0.0.md) and
+[GitHub metadata settings](github_presentation.md).

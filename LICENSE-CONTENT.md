@@ -10,10 +10,15 @@ The author selected this licence on 22 December 2026.
 
 This covers authored content in `README.md`, `docs/`, `environment/`, `results/`,
 `datasets/`, `media/` and the other research navigation and provenance documents.
-Software is covered by [MIT](LICENSE). Third-party licence notices, quotations,
+The standard root [MIT licence](LICENSE) applies to the author's software. Its
+software/content scope qualification is recorded here and in
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), rather than appended to the
+standard MIT text. This presentation change does not expand the grant to
+third-party code, installed RST packages or other excluded material.
+Third-party licence notices, quotations,
 trademarks, institution/vendor logos and depicted vendor assets retain their
 respective rights. CC BY does not grant rights in someone else's content or imply
-institutional endorsement. The narrowly identified unresolved items are listed in
+institutional endorsement. The applicable scope and retained provenance qualifications are listed in
 [publication and licensing](docs/publication_and_licensing.md).
 
 Attribute the author, project/thesis title, source revision and licence, retain

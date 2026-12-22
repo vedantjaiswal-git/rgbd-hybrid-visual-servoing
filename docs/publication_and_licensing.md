@@ -1,7 +1,20 @@
 # Publication scope and licensing
 
-This repository is prepared locally for a research portfolio. GitHub/RST creation,
-pushes and publication have not been performed.
+The research source is publicly published at
+[vedantjaiswal-git/rgbd-hybrid-visual-servoing](https://github.com/vedantjaiswal-git/rgbd-hybrid-visual-servoing).
+GitHub publication was verified on 22 December 2026, with published baseline
+`10f6db94109a92605e27a6ac15da0d17815bf464` on `main`.
+
+| Publication item | Current status |
+| --- | --- |
+| GitHub source repository | Public publication completed |
+| RST/institutional publication | Pending; no institutional release or endorsement claimed |
+| Versioned GitHub release | Not issued; v1.0.0 proposed in the draft release notes |
+| DOI | No DOI recorded; registration remains a separate future step |
+| Historical installed Robotiq identity | Unresolved provenance limitation; not claimed to match upstream |
+
+Earlier local-preparation statements in dated history describe their original
+stage and do not imply that today's repository remains unpublished.
 
 ## Decisions recorded on 22 December 2026
 
@@ -79,7 +92,7 @@ laboratory measurements. The validator checks scoped credential/path patterns,
 local links, source identities, frozen sources and text formats. It does not claim
 an exhaustive secret or legal-rights certification.
 
-## Local release and eventual publication
+## Local changes and further publication
 
 Run `python scripts/validate_release.py` for technical checks. Add `--publication`
 to enforce only unresolved decisions affecting included material (exit 2 means
@@ -92,6 +105,9 @@ rights-holder approval. An excluded dependency is not an included-file
 publication blocker. New rights evidence calls for review of the affected
 material, rather than exclusion of unrelated contributions.
 
-After separate publication authorisation, choose the actual canonical GitHub or
-RST destination and mirror the same reviewed commit/tag. Add real URLs to README
-and CITATION only when they exist. No public namespace or DOI is fabricated.
+GitHub is the existing public source destination. Further pushes require review
+and explicit approval. An eventual RST mirror should identify the same reviewed
+commit/tag; it is a separate institutional publication step. A versioned tag,
+GitHub release and DOI each require their own approval/action and are not created
+by local release preparation. See [draft release notes](release_notes_v1.0.0.md)
+and [GitHub presentation settings](github_presentation.md).
