@@ -120,6 +120,6 @@ The physical sensing work also includes [measured-depth support](figures/measure
 [same-capture segmentation recovery](figures/segmentation_recovery.png). These are
 documented adaptations, not extra success-rate trials.
 
-Read [evaluation definitions](../docs/experimental_evaluation.md),
-[limitations](../docs/limitations_and_future_work.md) and the
+Read [evaluation definitions](../docs/experiments.md),
+[limitations](../docs/limitations.md) and the
 [figure catalogue](figures/README.md) for scope and attribution.

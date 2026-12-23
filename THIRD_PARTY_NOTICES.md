@@ -5,7 +5,7 @@ Authored software uses [MIT](LICENSE); authored research content uses
 
 ## Robotiq protocol adaptation and project implementation
 
-`phase3_real_robot/grasp/robotiq_rtu.py` records register-address and byte-layout
+`src/rgbd_servoing/robot/grasp/robotiq_rtu.py` records register-address and byte-layout
 reuse from installed `comModbusRtu` / `baseCModel` sources. This is acknowledged
 source-informed reuse, not a claim of clean-room development. The corresponding
 public upstream files were inspected at the fixed repository revision
@@ -24,8 +24,8 @@ and disclaimer are preserved in
 | --- | --- |
 | `robotiq_rtu.py`: `decode_status`, `_write`, `read_status` and commissioning `command` | Reproduce the Robotiq command/status layout: activation/go-to bits, position/speed/force bytes, status fields, unit 9 and registers 0x03E8/0x07D0. Treat the documented adaptation as attributed Robotiq-derived protocol material; it is not an original protocol contribution. |
 | `robotiq_rtu.py`: serial framing, CRC checking, bounded exchanges, locks, startup settling, monitoring and contact/lift supervision | Project implementation using PySerial and local guards, rather than upstream's ROS-message classes and PyModbus client. These implementations are absent from the two inspected upstream files. This comparison supports, but does not independently prove, their project authorship; conventional Modbus CRC logic is not claimed as a novel research contribution. |
-| `scripts/diagnostics/commission_rst_robotiq_gripper.py`: `initialize`, `move_empty` | The historical record credits the installed RST `CModelGripperActionServer::issueActivation()` reset/wait/activate procedure and `CModelSimpleController` open/close conventions. The Python wrapper, logging and bounded monitoring are project implementation; the procedure is borrowed behaviour, not a new algorithm. No RST action-server or SimpleController source is distributed here. |
-| `scripts/grasp/control_robotiq_gripper.py` and the grasp/UR10 integration | Project orchestration calling the adapter; not copies of the inspected upstream ROS driver classes. |
+| `src/rgbd_servoing/robot/scripts/diagnostics/commission_gripper.py`: `initialize`, `move_empty` | The historical record credits the installed RST `CModelGripperActionServer::issueActivation()` reset/wait/activate procedure and `CModelSimpleController` open/close conventions. The Python wrapper, logging and bounded monitoring are project implementation; the procedure is borrowed behaviour, not a new algorithm. No RST action-server or SimpleController source is distributed here. |
+| `src/rgbd_servoing/robot/scripts/grasp/control_gripper.py` and the grasp/UR10 integration | Project orchestration calling the adapter; not copies of the inspected upstream ROS driver classes. |
 
 The author's additions remain MIT-licensed. Robotiq-derived material retains the
 BSD-3-Clause terms; it is not relabelled as exclusively author-owned MIT code.
@@ -60,7 +60,7 @@ licence header or absence of local modifications is certified. The installed
 package and withheld container remain outside this distribution. Do not later
 add their source or undocumented local adaptations under this notice without
 checking their actual contents and rights. See the scoped
-[publication decision](docs/publication_and_licensing.md#robotiq-publication-decision).
+[publication decision](docs/publication.md#robotiq-publication-decision).
 
 ## External dependencies
 
@@ -92,5 +92,5 @@ person is visible in the retained experiment photographs reviewed for this relea
 Robot models, meshes, full vendor scenes, installed institute driver packages,
 private Git history and administrative files are absent. Their absence does not
 block publication of independently authored research. See the
-[publication scope](docs/publication_and_licensing.md) and
+[publication scope](docs/publication.md) and
 [scientific references](docs/references.md).

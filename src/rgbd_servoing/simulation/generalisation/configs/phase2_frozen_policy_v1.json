@@ -1,0 +1,201 @@
+{
+  "policy_version": "phase2_frozen_deployment_policy_v1",
+  "freeze_date": "2026-09-21",
+  "design_status": "offline_frozen_not_live_validated",
+  "phase1_reference_commit": "32a69a3",
+  "phase1_master_freeze": "src/rgbd_servoing/simulation/benchmark/analysis/PHASE1_COMPLETE_2026-09-18_FINAL_FREEZE",
+  "scientific_question": "Generalization of one predefined frozen Phase-1 deployment policy to unseen same-class cube and cuboid geometry and pose strata.",
+  "primary_stage": "A6_closed_loop_geometric_supervisor",
+  "pipeline_order": [
+    "live_pre_control_validation",
+    "fresh_S0_capture",
+    "A6_primary",
+    "strict_A6_success_or_frozen_branch_decision",
+    "symmetry_matched_local_moment_if_admitted",
+    "one_A3_recovery_from_restored_S0_only_for_zero_action_A6_initialization_failure",
+    "symmetry_matched_local_moment_after_A3_if_admitted",
+    "finalize_without_opportunistic_switching"
+  ],
+  "symmetry_selection": {
+    "rule_version": "phase2_geometry_metadata_symmetry_v1",
+    "dimension_equality_tolerance_m": 0.0001,
+    "cube": {
+      "required_object_family": "cube",
+      "required_dimensions": "max(length,width,height)-min(length,width,height) <= 1e-4 m",
+      "symmetry_class": "D4",
+      "orientation_period_deg": 90.0
+    },
+    "cuboid": {
+      "required_object_family": "cuboid",
+      "required_dimensions": "length >= width >= height and length-width > 1e-4 m",
+      "symmetry_class": "C2",
+      "orientation_period_deg": 180.0
+    },
+    "near_square_cuboid_policy": "C2_by_construction; the 0.08 x 0.07 x 0.04 m stratum remains C2 and is never relabeled from outcomes",
+    "performance_outcome_may_select_symmetry": false
+  },
+  "a6": {
+    "controller_family": "frozen_Phase1_DatasetB_v13_candidate_supervisor_with_symmetry_adapter",
+    "dataset_A_adapter": "src/rgbd_servoing/simulation/cube/a6_geometry.py",
+    "dataset_B_runner": "src/rgbd_servoing/simulation/cuboid/geometric_supervisor.py",
+    "frozen_engine": "src/rgbd_servoing/simulation/cuboid/geometric_engine.py",
+    "maximum_coarse_steps": 100,
+    "goal_and_candidate_minimum_image_margin_px": 10.0,
+    "settle_steps": {
+      "initial": 30,
+      "per_move": 5,
+      "restore": 20
+    },
+    "strict_success": {
+      "centroid_error_px_at_most": 10.0,
+      "absolute_relative_area_error_at_most": 0.1,
+      "symmetry_orientation_error_deg_at_most": 5.0,
+      "all_required_simultaneously": true,
+      "pipeline_action": "stop_full_pipeline_successfully_without_local_IBVS"
+    },
+    "hysteresis_hold_thresholds": {
+      "centroid_error_px_at_most": 20.0,
+      "absolute_relative_area_error_at_most": 0.2,
+      "symmetry_orientation_error_deg_at_most": 10.0
+    },
+    "normal_non_strict_handoff_stop_reasons": [
+      "controller_handoff_recommended_by_supervisor",
+      "max_coarse_steps_reached",
+      "no_safe_v12_recovery_candidate",
+      "no_safe_bounded_candidate_satisfied_coarse_progress_rule"
+    ],
+    "a3_recovery_eligible_stop_reasons": [
+      "no_safe_bounded_candidate_satisfied_coarse_progress_rule",
+      "no_safe_v12_recovery_candidate"
+    ],
+    "a3_recovery_additional_requirements": [
+      "coarse_actions_executed == 0",
+      "strict_success == false",
+      "no controller command or local-controller outcome has been observed",
+      "original S0 can be restored and freshly recaptured"
+    ],
+    "moved_non_strict_policy": "evaluate local-entry admission at the actual settled A6 terminal state; never reset to A3 as an outcome-driven alternative",
+    "unknown_or_infrastructure_stop_policy": "fail_stop_and_classify; do_not_guess_or_switch"
+  },
+  "local_entry": {
+    "policy_version": "phase2_frozen_local_entry_v1",
+    "evaluation_timing": "fresh observation at the selected actual settled endpoint before first local command",
+    "required": {
+      "endpoint_arm_q_finite": true,
+      "endpoint_replay_max_abs_joint_error_rad_at_most": 0.001,
+      "rgbd_extraction_valid": true,
+      "segmentation_mask_valid_nonempty": true,
+      "full_object_visibility_margin_px_at_least": 0.0,
+      "valid_depth_fraction_at_least": 0.9,
+      "median_depth_m_strictly_greater_than": 0.05,
+      "active_interaction_rank_full": true,
+      "active_interaction_condition_strictly_below": 100.0,
+      "all_required_values_finite": true,
+      "symmetry_observable_valid": true
+    },
+    "command_time_gates_retained": {
+      "robot_jacobian_rank": 6,
+      "robot_jacobian_condition_at_most": 200.0,
+      "finite_positive_uniform_scaling": true,
+      "predicted_weighted_energy_derivative_strictly_negative": true,
+      "applied_max_joint_step_rad_at_most": 0.008,
+      "joint_limits": "unchanged frozen controller check"
+    },
+    "finite_excessive_joint_clipping_policy": "formal_local_controller_stop_not_bypassed_and_not_reclassified_as_pre_control_invalid",
+    "raw_start_gate_bypasses": [],
+    "saved_images_or_features_injected": false
+  },
+  "local_controllers": {
+    "D4": {
+      "name": "corrected_D4_moment",
+      "feature_order": ["xg", "yg", "rho", "theta_D4_edge"],
+      "orientation_source": "ordered_square_edges_fourth_harmonic",
+      "runner_source": "src/rgbd_servoing/simulation/cube/a8_moment.py",
+      "gain": 0.06,
+      "damping": 0.01,
+      "maximum_controller_updates": 300,
+      "maximum_observations": 301,
+      "max_joint_step_rad": 0.008,
+      "thresholds": {
+        "abs_xg": 0.005,
+        "abs_yg": 0.005,
+        "abs_rho": 0.025,
+        "abs_D4_deg": 1.0,
+        "weighted_error_norm": 0.03,
+        "consecutive_observations": 5
+      }
+    },
+    "C2": {
+      "name": "frozen_historical_C2_moment",
+      "feature_order": ["xg", "yg", "rho", "theta"],
+      "orientation_source": "PCA_principal_axis_C2_with_reliability_mask",
+      "runner_source": "src/rgbd_servoing/simulation/cuboid/moment_campaign.py",
+      "handoff_adapter_source": "src/rgbd_servoing/simulation/benchmark/handoff_moment.py",
+      "gain": 0.06,
+      "damping": 0.01,
+      "maximum_controller_updates": 150,
+      "maximum_observations": 151,
+      "max_joint_step_rad": 0.008,
+      "thresholds": {
+        "abs_xg": 0.005,
+        "abs_yg": 0.005,
+        "abs_rho": 0.025,
+        "abs_C2_deg_when_active": 1.0,
+        "weighted_error_norm": 0.03,
+        "consecutive_observations": 5,
+        "orientation_anisotropy_reliability_minimum": 0.15
+      }
+    }
+  },
+  "a3_recovery": {
+    "enabled": true,
+    "maximum_attempts_per_sample": 1,
+    "start_state": "restored_original_S0",
+    "source": "src/rgbd_servoing/simulation/cube/geometric_initializer.py",
+    "selection": "existing_goal_directed_candidate_scoring_and_hard_gates_unchanged",
+    "endpoint": "actual_selected_commanded_settled_A3_endpoint_only",
+    "best_or_predicted_endpoint_permitted": false,
+    "fresh_recapture_required": true,
+    "post_recovery_action": "apply_phase2_frozen_local_entry_v1_then_exactly_one_symmetry_matched_local_controller_or_fail",
+    "repeat_recovery_loop_permitted": false
+  },
+  "pre_control_validation": {
+    "minimum_full_object_image_border_margin_px": 10.0,
+    "dimension_match_tolerance_m": 0.0001,
+    "positive_depth_required": true,
+    "segmentation_nonempty_required": true,
+    "rgbd_finite_required": true,
+    "robot_home_settle_required": true,
+    "rationale": "10 px is inherited from the frozen A6 goal/candidate visibility gate and is fixed before evaluation."
+  },
+  "sample_validity": {
+    "pre_control_invalid_categories": [
+      "pre_control_invalid_scene",
+      "pre_control_invalid_rgbd",
+      "manifest_live_mismatch",
+      "impossible_geometry_or_workspace_placement"
+    ],
+    "controller_or_pipeline_failures_remain_results": true,
+    "pre_control_invalid_samples_remain_in_fixed_denominator": true
+  },
+  "replacement_policy": {
+    "replacement_enabled": false,
+    "reserve_manifest": null,
+    "adaptive_replacement": false,
+    "reason": "All 100 cases are live-validated before controller evaluation; no sample is replaced after the live manifest is frozen."
+  },
+  "result_schema_version": "phase2_result_schema_v1",
+  "failure_taxonomy_version": "phase2_failure_taxonomy_v1",
+  "no_retuning": true,
+  "no_outcome_driven_switching": true,
+  "no_phase1_controller_source_modification": true,
+  "performance_results_generated_by_this_freeze": false,
+  "source_hashes_sha256": {
+    "dataset_A_A6_adapter": "03831996cc5f4aa53c8fd07d7839f639757bb7a316d28e3573be692d1560aedf",
+    "dataset_B_v13_runner": "fb4b23c93b27792c434c3c6176658636f43f418b9d31c065b40dc50418a4fb29",
+    "A3_runner": "c7dedd323866d2f5ef832bb03833beb1a7331378c4f490f6438f88811a31581c",
+    "D4_A8_runner": "87949858af22b1a6fd3072dad7bfc5d8fdbd8e337877fac42b78f9d7805b3f8e",
+    "C2_frozen_runner": "7f951409020d973ab0897e1339d4030b2905bcb73c8d6f8daccbe318f88ec230",
+    "frozen_handoff_adapter": "9f0804fc170e384727627e62171d51904e2073afa5ee0d17dd0f449add9e4119"
+  }
+}

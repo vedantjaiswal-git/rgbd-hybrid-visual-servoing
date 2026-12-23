@@ -1,0 +1,60 @@
+{
+  "name": "c2-d4-optimized-depth40-v3",
+  "source_validated_D4_run": {
+    "path": "data/phase3_2026-10-30/2026-10-30_P2_right_blue_D4_original_segmentation_trial01/run_config.json",
+    "sha256": "e7281fbb10c2fdd72d433ebb42d451bf6badeb81217ea46fd35f87336a7f6e45"
+  },
+  "source_D4_result": {
+    "path": "data/phase3_2026-10-30/2026-10-30_P2_right_blue_D4_original_segmentation_trial01/summary.json",
+    "sha256": "d7b8cf6aaf1d129f5ea12fc0a01b08ea2c51a946505750536d507b518c6250d2"
+  },
+  "settings": {
+    "controller": "phase2",
+    "require_home": true,
+    "runtime_optimization_profile": "approved-expanded-036",
+    "trajectory_speed_ceiling": 0.25,
+    "a8_max_joint_step_rad": 0.036,
+    "a8_gain_mode": "adaptive-018",
+    "max_physical_targets": 0,
+    "a6_prediction_mode": "completed-c2-mask",
+    "a6_min_trajectory_duration_s": 0.5,
+    "trajectory_timing_profile": "tracking-aware-p5",
+    "trajectory_path_tolerance_profile": "experimental-elbow-020",
+    "a8_depth_profile": "real-80-supervised",
+    "a8_min_measured_depth_pct": 40.0,
+    "a8_min_depth_fraction_pct": 40.0,
+    "a8_experimental_depth_40": true,
+    "a8_experimental_depth_45": false,
+    "a8_precision_pregrasp_5": true,
+    "a8_convergence_policy": "operational-pregrasp",
+    "camera_acquisition": "persistent",
+    "validation_projection": "batched",
+    "p2_blue_segmentation_v2": false,
+    "perception_profile": "C2"
+  },
+  "local_controller_maximum_updates": 300,
+  "approved_goals": {
+    "red": {
+      "path": "data/phase3_2026-11-02/c2_d4_legacy_assumption_depth40_v2/red_c2_metric_candidate.json",
+      "sha256": "3db4dceb0d90fabf5b47682406db37251b8478dac23b49ea007c2dfe226f6774"
+    },
+    "green": {
+      "path": "data/phase3_2026-11-02/c2_d4_legacy_assumption_depth40_v2/green_c2_metric_candidate.json",
+      "sha256": "fc72bed109e2325fd8ec045b8f94adffbb7c08716ec86fad70aad54663def43b"
+    }
+  },
+  "autonomous_execution": true,
+  "maximum_physical_targets": 0,
+  "minimum_measured_depth_fraction": 0.4,
+  "geometry_differences": [
+    "C2 PCA modulo 180 degrees, not D4 edge harmonic",
+    "Completed C2 mask uses the same planar projection mathematics; raw depth remains unchanged",
+    "C2 measured-plane interaction check replaces the D4 edge-row consistency check",
+    "C2 perception failures remain fail-closed; D4 blue-specific association recovery is not transferred"
+  ],
+  "source_D4_local_controller": {
+    "path": "src/rgbd_servoing/simulation/cube/a8_moment.py",
+    "sha256": "fbae20e0d68d0979c1e321dda8d95a3ecacef78d7dfd48b2cf412b88b4411489"
+  },
+  "interaction_condition_max": 100.0
+}

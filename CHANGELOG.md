@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased — portfolio cleanup (23 December 2026)
+
+- Organise implementation under `src/rgbd_servoing` and shorten runner names.
+- Consolidate setup/navigation guides; remove isolated development snapshots,
+  unused six-DOF variants and completed release-preparation utilities.
+- Preserve experimental evidence, numerical controller behaviour and licensing;
+  record every baseline file disposition and validate relocation integrity.
+
+
 ## Unreleased — professional thesis presentation
 
 - Establish the Master's thesis identity, official submitted title, academic

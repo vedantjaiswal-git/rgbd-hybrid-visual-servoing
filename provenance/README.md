@@ -26,4 +26,14 @@ The existing private-source identities and transformations above remain historic
 provenance; they are not assertions that GitHub publication is still pending.
 RST/institutional publication remains pending, and no DOI is recorded. The exact
 historical installed Robotiq source remains unverified despite public source
-publication. See [publication scope](../docs/publication_and_licensing.md).
+publication. See [publication scope](../docs/publication.md).
+
+## Cleanup baseline
+
+[cleanup_disposition.csv](cleanup_disposition.csv) records one decision for each
+of the 254 files at main commit `8c9ed42e96e9c299abf700d5752ef460441bea18`, including
+content, dependencies, references, evidence status and original public SHA-256.
+Removed development files are recoverable from that commit. No private archive
+is edited. Source paths/imports were relocated mechanically; the review verifies
+AST changes against that limited transformation, and preserves original archive
+hashes separately from current candidate hashes.

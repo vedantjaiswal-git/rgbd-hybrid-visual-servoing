@@ -8,7 +8,7 @@ research data in this repository are licensed under the
 The [full legal code](https://creativecommons.org/licenses/by/4.0/legalcode.en) governs.
 The author selected this licence on 22 December 2026.
 
-This covers authored content in `README.md`, `docs/`, `environment/`, `results/`,
+This covers authored content in `README.md`, `docs/`, `results/`,
 `datasets/`, `media/` and the other research navigation and provenance documents.
 The standard root [MIT licence](LICENSE) applies to the author's software. Its
 software/content scope qualification is recorded here and in
@@ -19,7 +19,7 @@ Third-party licence notices, quotations,
 trademarks, institution/vendor logos and depicted vendor assets retain their
 respective rights. CC BY does not grant rights in someone else's content or imply
 institutional endorsement. The applicable scope and retained provenance qualifications are listed in
-[publication and licensing](docs/publication_and_licensing.md).
+[publication and licensing](docs/publication.md).
 
 Attribute the author, project/thesis title, source revision and licence, retain
 supplied notices, and indicate changes. Example:

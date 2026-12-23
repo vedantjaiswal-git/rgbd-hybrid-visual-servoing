@@ -83,7 +83,7 @@ def check():
         if rel in seen:errors.append({'path':rel,'kind':'duplicate_provenance_record'})
         seen.add(rel)
         if hashes.get(rel)!=record['candidate_sha256']:errors.append({'path':rel,'kind':'candidate_provenance_hash_mismatch'})
-    frozen=json.loads((ROOT/'phase3_real_robot/config/frozen_A6_A7_A8_source_manifest.json').read_text(encoding='utf-8'))
+    frozen=json.loads((ROOT/'src/rgbd_servoing/robot/config/frozen_A6_A7_A8_source_manifest.json').read_text(encoding='utf-8'))
     for key,record in frozen['sources'].items():
         if hashes.get(record['path'])!=record['sha256']:errors.append({'source_key':key,'kind':'portable_frozen_source_hash_mismatch'})
     with (ROOT/'provenance/publication_approvals.csv').open(encoding='utf-8-sig',newline='') as stream:

@@ -13,9 +13,9 @@ ROOT=Path(__file__).resolve().parents[1]
 HAS_NUMPY=importlib.util.find_spec('numpy') is not None
 if HAS_NUMPY:
     import numpy as np
-    spec=importlib.util.spec_from_file_location('retained_goal',ROOT/'ibvs/dataset_A_v2/scripts/utils/geometry_adaptive_visual_goal.py')
+    spec=importlib.util.spec_from_file_location('retained_goal',ROOT/'src/rgbd_servoing/simulation/cube/utils/geometry_adaptive_visual_goal.py')
     goal=importlib.util.module_from_spec(spec);spec.loader.exec_module(goal)
-    source=ROOT/'ibvs/dataset_A_v2/scripts/utils/moment_ibvs_controller.py'
+    source=ROOT/'src/rgbd_servoing/simulation/cube/utils/moment_ibvs_controller.py'
     tree=ast.parse(source.read_text(encoding='utf-8'))
     function=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='damped_pseudoinverse')
     body=[ast.ImportFrom(module='__future__',names=[ast.alias(name='annotations')],level=0),function]
@@ -76,7 +76,7 @@ class OptionalIntegrationTests(unittest.TestCase):
     def test_feature_control_module_import(self):
         import sys
         sys.path.insert(0,str(ROOT))
-        from ibvs.dataset_A_v2.scripts.utils import moment_ibvs_controller
+        from rgbd_servoing.simulation.cube.utils import moment_ibvs_controller
         self.assertTrue(callable(moment_ibvs_controller.compute_moment_ibvs_command))
 
 if __name__=='__main__':unittest.main()
