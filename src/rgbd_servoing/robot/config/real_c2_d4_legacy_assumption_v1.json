@@ -1,0 +1,40 @@
+{
+  "mode": "d4_legacy_assumption",
+  "source_d4_goal": {
+    "path": "data/phase3_2026-10-08/real_D4_goal_35mm_left_001/goal_candidate.json",
+    "sha256": "80cf519444fe6e4e054648df6f8705e2abdd2befaafd111f88e3effbace04106"
+  },
+  "source_unshifted_d4_goal": {
+    "path": "data/phase3_2026-10-01/real_80mm_d4_goal_candidate/goal_candidate.json",
+    "sha256": "d4212cb37210eee84ae099391043a460bc5e8774ac15e696ac552063597714b6"
+  },
+  "physical_camera_calibration": {
+    "path": "data/phase3_2026-09-29/calibration/azure_kinect_720p_nfov_calibration.json",
+    "sha256": "142c1ae59a583773d94369cfc86e606f8b54a0f09c6cdf384e89208fda3c6ce9"
+  },
+  "real_camera_extrinsic": {
+    "path": "src/rgbd_servoing/robot/config/real_camera_extrinsic.json",
+    "sha256": "184c64174fc6e99b353b7330540c94bf89480219e7545fd3a50752fe0ca9d73b"
+  },
+  "nominal_initial_tcp_height_m": 0.29796875000000006,
+  "experimental_optical_depth_bounds_m": [
+    0.18,
+    0.708
+  ],
+  "minimum_measured_depth_fraction": 0.40,
+  "depth_evidence": {
+    "path": "docs/2026-10-07_real_perception_stack_frozen.md",
+    "sha256": "cae7a071f9286cf27ad452dd4ef7cb71d8fd5202608314b06749384d17f007ce"
+  },
+  "assumptions": [
+    "Author-selected D4 empirical baseline; transferred TCP/task model is not measured physical grasp geometry.",
+    "Recover TCP_T_camera from the original unshifted D4 task/camera poses; do not substitute the corrected pose as an unshifted baseline.",
+    "Nominal EE_T_TCP is derived from existing EE_T_camera and the transferred TCP_T_camera model, not surveyed.",
+    "Reuse the D4 nominal height as the search lower bound; retain its 0.600 m upper search bound.",
+    "Apply the recovered +35 mm TCP jaw-axis correction exactly once before projection and height selection.",
+    "Reuse D4 minimum corner depth (0.18 m); projection/margins select the final depth. The 0.708 m ceiling is retained from the sparse sweep.",
+    "This experiment requires 40% actual measured depth over the full completed target mask; completion does not supply measurements.",
+    "Jaw opening, physical contact midpoint, finger/table clearance and physical C2 reachability remain unverified.",
+    "Candidates support stationary/shadow review only; hardware execution remains disabled."
+  ]
+}

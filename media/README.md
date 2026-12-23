@@ -1,6 +1,6 @@
 # Original experimental media
 
-These are original thesis photographic/observation panels and a simulator workcell screenshot. Existing thesis crops, overlays and background treatment are retained. No generated imagery or invented intermediate frame is used as experimental evidence. Original file identities and transformations are in the source inventory. Authored photographs and panels use [CC BY 4.0](../LICENSE-CONTENT.md); depicted vendor assets retain their own terms. The specific screenshot check is in [publication scope](../docs/publication_and_licensing.md).
+These are original thesis photographic/observation panels and a simulator workcell screenshot. Existing thesis crops, overlays and background treatment are retained. No generated imagery or invented intermediate frame is used as experimental evidence. Original file identities and transformations are in the source inventory. Authored photographs and panels use [CC BY 4.0](../LICENSE-CONTENT.md); depicted vendor assets retain their own terms. The specific screenshot check is in [publication scope](../docs/publication.md).
 
 ## Physical progression across three known geometries
 

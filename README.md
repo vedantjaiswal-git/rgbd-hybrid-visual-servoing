@@ -6,7 +6,7 @@ This repository contains the research implementation and experimental evaluation
 
 The work investigates how an **eye-in-hand RGB-D camera** can guide a **Universal Robots UR10** towards precise pre-grasp alignment of known cuboidal objects. It combines computer vision, geometric feature extraction, analytical visual-goal generation and image-based visual servoing (IBVS), evaluated in **NVIDIA Isaac Sim** and through **physical robot experiments**.
 
-**Vedant Vinod Jaiswal · MSc Automation & Robotics** · [Results](results/summary.md) · [Methodology](docs/methodology.md) · [Source architecture](docs/system_architecture.md) · [Reproduction](docs/reproduction_guide.md)
+**Vedant Vinod Jaiswal · MSc Automation & Robotics** · [Results](results/summary.md) · [Methodology](docs/methodology.md) · [Source architecture](docs/architecture.md) · [Reproduction](docs/reproduction.md)
 
 <table>
 <tr><th>Initial configuration</th><th>Precision pre-grasp</th><th>Grasp and lift</th></tr>
@@ -24,13 +24,13 @@ Original thesis Figure 5.4 photographs: one representative progression. The sepa
 | **Operational simulation assessment** | **97 of the same 100 endpoints** were separately assessed as operationally aligned. This is distinct from numerical acceptance. |
 | **Physical UR10 demonstrations** | **Nine selected successful executions**, three geometries. Mean terminal positioning errors: **3.84 px centroid**, **4.07% area**, **0.73° orientation**. This selected set does not estimate a physical success rate. |
 
-The Phase 1 dataset contains **794 endpoint observations**. Cube A6–A8 statistics use 48 positioning-initiated cases; other groups use 50. Cube A2 retains two explicitly qualified last-valid observations before failed terminal captures. Different initialisation, budgets and stopping criteria mean A1–A8 are **not an equal-budget causal ablation**. [Evaluation definitions](docs/experimental_evaluation.md) · [Complete results](results/summary.md).
+The Phase 1 dataset contains **794 endpoint observations**. Cube A6–A8 statistics use 48 positioning-initiated cases; other groups use 50. Cube A2 retains two explicitly qualified last-valid observations before failed terminal captures. Different initialisation, budgets and stopping criteria mean A1–A8 are **not an equal-budget causal ablation**. [Evaluation definitions](docs/experiments.md) · [Complete results](results/summary.md).
 
 ## Research problem and approach
 
 Predefined robot motion alone cannot compensate for changes in the observed object–camera configuration. Direct local visual control can also be sensitive to initial alignment, feature geometry and depth quality. This research combines **receding geometric positioning** for larger corrections with **conditionally admitted analytical IBVS** for residual alignment.
 
-The evaluated method uses known dimensions and analytical geometry. Its final reference generator and controller are not learned models; legacy filenames containing “learned” reflect analytical helpers reused from development work.
+The final method uses known dimensions and analytical geometry for goal generation and control.
 
 ```mermaid
 flowchart TD
@@ -68,38 +68,35 @@ flowchart TD
 | Receding geometry | A6; independent A7 corner / A8 moment refinement | Feedback-driven positioning and endpoint refinement comparisons |
 | Frozen generalisation policy | A6 with conditional A8 | Additional dimensions and poses within known cuboid families |
 
-A7 and A8 are independent comparisons, not sequential stages. [Definitions, budgets and acceptance criteria](docs/simulation_implementation.md).
+A7 and A8 are independent comparisons, not sequential stages. [Definitions, budgets and acceptance criteria](docs/experiments.md).
 
 ![Original thesis Phase 1 terminal-error distributions](results/figures/phase1_terminal_errors.png)
 
 Submitted thesis Figure 5.2: common centroid, relative raster-area and symmetry-aware orientation errors. [Figure catalogue and original PDFs](results/figures/README.md).
 
-## Implementation and engineering skills
+## Implementation
 
-| Area | Technologies and implementation |
-| --- | --- |
-| Computer vision | Python, OpenCV, RGB-D registration, segmentation, moments, geometric validation and association |
-| Geometry and control | NumPy, analytical projection, interaction matrices, damped inversion and finite-motion prediction |
-| Robot software | ROS1 Noetic, PyKDL FK/Jacobian/IK, measured joint feedback, trajectory interfaces, timestamps and execution guards |
-| Sensing and grasping | Azure Kinect DK / pyk4a, PySerial, Robotiq RTU contact/status handling and separate descent/lift sequencing |
-| Simulation and evaluation | NVIDIA Isaac Sim, frozen policies, endpoint selection and reproducible CSV/JSON analysis |
-| Software engineering | Portable unit tests, source provenance, platform contracts, separate environments and offline CI |
+The implementation is organised under [`src/rgbd_servoing`](src/rgbd_servoing/):
 
-Original namespaces are retained so the implementation and experimental provenance remain traceable.
+| Area | Entry point | Engineering skills |
+| --- | --- | --- |
+| Perception | [`perception/`](src/rgbd_servoing/perception/) | OpenCV segmentation, RGB-D registration, planar reconstruction |
+| Geometry and control | [`simulation/cube/utils/`](src/rgbd_servoing/simulation/cube/utils/) | NumPy, analytical goals, interaction matrices, damped inversion |
+| Architecture comparisons | [`simulation/benchmark/`](src/rgbd_servoing/simulation/benchmark/) | A1-A8 contracts, endpoint selection and common metrics |
+| Generalisation | [`simulation/generalisation/`](src/rgbd_servoing/simulation/generalisation/) | Frozen A6/conditional-A8 routing and continuous Isaac pipeline |
+| Physical positioning | [`robot/hybrid/`](src/rgbd_servoing/robot/hybrid/) | ROS1, PyKDL, measured joints, bounded trajectories and supervision |
+| Grasp and lift | [`robot/grasp/`](src/rgbd_servoing/robot/grasp/) | Azure Kinect, PySerial, Robotiq RTU status/contact handling |
 
-| Start here | Implementation and detail |
-| --- | --- |
-| [Simulation](simulation/README.md) | `ibvs/` controllers, benchmarks and generalisation; `isaac/` perception |
-| [Physical UR10](real_robot/README.md) | `phase3_real_robot/` adapters, kinematics, hybrid control, trajectories and grasping |
-| [Methodology](docs/methodology.md) / [architecture](docs/system_architecture.md) | Features, goals, policy and source-module responsibilities |
-| [Results](results/summary.md) / [data](datasets/README.md) | Measurements, representative RGB-D, original figures and photographs |
-| [Reproduction](docs/reproduction_guide.md) / [setup](environment/README.md) | Portable analysis versus platform-specific prerequisites |
-| [Historical Jacobian17](historical/jacobian17/README.md) / [provenance](provenance/README.md) | Isolated historical experiment and source identities |
-| [Repository structure](docs/repository_tree.md) | Directory map |
+Detailed [source map and repository structure](docs/architecture.md),
+[experiment protocols](docs/experiments.md), [results](results/summary.md) and
+[representative RGB-D data](datasets/README.md). Some older runners supply
+selected functions to the final policy; their inclusion does not make them
+independent portable applications. The [cleanup record](docs/cleanup_review.md)
+maps every original file to its disposition.
 
 ## Reproduce the offline results
 
-Use **Python 3.10+**, from the repository root. Activate the environment using the platform-specific instructions in [setup](environment/README.md) before installing.
+Use **Python 3.10+**, from the repository root. Activate the environment using the platform-specific instructions in [setup](docs/reproduction.md) before installing.
 
 ```bash
 python -m venv .venv
@@ -108,10 +105,11 @@ python -m pip install -e .
 python scripts/check_environment.py
 python -m unittest discover -s tests -v
 python scripts/reproduce_results.py --output build/reproduced
+python scripts/verify_cleanup.py
 python scripts/validate_release.py --publication
 ```
 
-Table reproduction and static validation also run with the standard library alone. NumPy enables geometry tests. To enable the optional OpenCV feature/control integration, install `python -m pip install -e ".[image]"`. [Test coverage and historical baseline](tests/README.md).
+Table reproduction and static validation also run with the standard library alone. NumPy enables geometry tests. To enable the optional OpenCV feature/control integration, install `python -m pip install -e ".[image]"`. [Test coverage and historical baseline](docs/reproduction.md).
 
 The [CI workflow](.github/workflows/portable-research.yml) is configured for Python 3.10 and 3.12 on Linux with headless OpenCV. It does not start Isaac, connect to ROS or access hardware. Configuration alone is not evidence of a passing hosted run.
 
@@ -123,7 +121,7 @@ The demonstrated scope is stationary cuboids with known dimensions, planar squar
 
 Red-object reconstruction uses measured table support and known height; inferred object geometry is not new sensor depth. Contact motion follows accepted positioning and is planned and monitored separately from visual control. Nine selected successes do not establish population reliability or independent metric object-lift accuracy.
 
-Future work includes broader geometry, robust sensing, systematic calibration, residual coordination, larger disturbed trials and visual feedback during contact. [Full limitations](docs/limitations_and_future_work.md).
+Future work includes broader geometry, robust sensing, systematic calibration, residual coordination, larger disturbed trials and visual feedback during contact. [Full limitations](docs/limitations.md).
 
 ## Academic information
 
@@ -141,7 +139,7 @@ Future work includes broader geometry, robust sensing, systematic calibration, r
 
 The submitted thesis is the academic reference. Its final title is used here; the original A&R assignment described an earlier development-stage topic. The thesis PDF, assignment document, student identifiers and signatures are not distributed in this repository.
 
-Research conducted at the Institute of Control Theory and Systems Engineering / Regelungssystemtechnik. Academic supervisor: **Apl. Prof. Dr. Frank Hoffmann**; responsible professor: **Prof. Torsten Bertram**. [Acknowledgements](ACKNOWLEDGEMENTS.md) · [Scientific references](docs/references.md).
+Research conducted at the Institute of Control Theory and Systems Engineering / Regelungssystemtechnik. Academic supervisor: **Apl. Prof. Dr. Frank Hoffmann**; responsible professor: **Prof. Torsten Bertram**. [Scientific references](docs/references.md). Institutional acknowledgement does not imply endorsement of this public repository.
 
 ## Citation, licensing and publication
 
@@ -151,4 +149,4 @@ Use [CITATION.cff](CITATION.cff) to cite the thesis and identify the software re
 - **Author's documentation, figures, photographs and curated data:** [CC BY 4.0](LICENSE-CONTENT.md).
 - **Third-party material:** retains its terms in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), including Robotiq BSD-3-Clause attribution. The exact historical installed Robotiq identity remains unverified; no rights to the unavailable installed RST package are granted.
 
-The source is [public on GitHub](https://github.com/vedantjaiswal-git/rgbd-hybrid-visual-servoing). RST/institutional publication remains pending; no DOI is recorded. **v1.0.0** is proposed as the first frozen research release, subject to review of the [draft release notes](docs/release_notes_v1.0.0.md). No tag or GitHub release is implied. [Publication scope](docs/publication_and_licensing.md).
+The source is [public on GitHub](https://github.com/vedantjaiswal-git/rgbd-hybrid-visual-servoing). RST/institutional publication remains pending; no DOI is recorded. A first versioned release remains subject to review; no tag or GitHub release is implied. [Publication scope](docs/publication.md).

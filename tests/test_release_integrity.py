@@ -65,13 +65,13 @@ class ReleaseIntegrityTests(unittest.TestCase):
 
     def test_actual_source_record_uses_portable_manifest_paths(self):
         # Exercise the real retained function without importing its OpenCV/platform stack.
-        path = ROOT/'phase3_real_robot/hybrid/frozen_source.py'
+        path = ROOT/'src/rgbd_servoing/robot/hybrid/frozen_source.py'
         tree = ast.parse(path.read_text(encoding='utf-8'))
         node = next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='source_record')
         module = ast.fix_missing_locations(ast.Module(body=[node],type_ignores=[]))
         namespace = dict(Path=Path, ROOT=ROOT, hashlib=hashlib)
         exec(compile(module,str(path),'exec'),namespace)
-        manifest = json.loads((ROOT/'phase3_real_robot/config/frozen_A6_A7_A8_source_manifest.json').read_text())
+        manifest = json.loads((ROOT/'src/rgbd_servoing/robot/config/frozen_A6_A7_A8_source_manifest.json').read_text())
         self.assertEqual(len(manifest['sources']),30)
         for record in manifest['sources'].values():
             self.assertEqual(namespace['source_record'](ROOT/record['path']),record)
