@@ -111,12 +111,7 @@ rights-holder approval. An excluded dependency is not an included-file
 publication blocker. New rights evidence calls for review of the affected
 material, rather than exclusion of unrelated contributions.
 
-GitHub is the existing public source destination. Further pushes require review
-and explicit approval. An eventual RST mirror should identify the same reviewed
-commit/tag; it is a separate institutional publication step. A versioned tag,
-GitHub release and DOI each require their own approval/action and are not created
-by local release preparation. The [cleanup review](cleanup_review.md) records
-the historical pre-merge scope and validation.
+GitHub is the existing public source destination, with the v1.0.0 annotated tag and GitHub Release published. Further pushes require review and explicit approval. An eventual RST mirror should identify the same reviewed commit/tag; it is a separate institutional publication step. DOI registration remains a separate future step and has not yet been completed. The [cleanup review](cleanup_review.md) records the historical pre-merge scope and validation.
 
 ## Distribution boundary
 
@@ -150,7 +145,4 @@ generated source archives contain only the reviewed repository tree. No private
 thesis archive, restricted institutional material or unapproved raw research data
 is added as a release asset.
 
-A software/research-portfolio release is separate from RST/institutional
-research-data publication and DOI registration. Both remain pending; no DOI or
-institutional release is claimed. The qualified Robotiq source-provenance
-limitation and all existing distribution boundaries continue to apply.
+The v1.0.0 software and research-portfolio release is publicly available on GitHub. Institutional RST research-data publication and DOI registration remain separate pending milestones. No institutional release or DOI is claimed. The qualified Robotiq source-provenance limitation and all existing distribution boundaries continue to apply.
