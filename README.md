@@ -111,7 +111,7 @@ python scripts/validate_release.py --publication
 
 Table reproduction and static validation also run with the standard library alone. NumPy enables geometry tests. To enable the optional OpenCV feature/control integration, install `python -m pip install -e ".[image]"`. [Test coverage and historical baseline](docs/reproduction.md).
 
-The [CI workflow](.github/workflows/portable-research.yml) is configured for Python 3.10 and 3.12 on Linux with headless OpenCV. It does not start Isaac, connect to ROS or access hardware. Configuration alone is not evidence of a passing hosted run.
+The [CI workflow](.github/workflows/portable-research.yml) has passed on hosted Linux for **Python 3.10 and 3.12**, including the [v1.0.0 release-commit run](https://github.com/vedantjaiswal-git/rgbd-hybrid-visual-servoing/actions/runs/51332247725), with headless OpenCV. It runs portable tests, offline result reproduction and integrity/publication checks; it does not start Isaac, connect to ROS or access hardware.
 
 Full raw replay, fresh simulation and physical reproduction require additional data, platform assets and commissioned equipment. The historical ROS1 Python 3.8.10 and Isaac Python 3.11 runtimes are separate from the portable package. Inspect platform-owning scripts before invoking them, including `--help`.
 

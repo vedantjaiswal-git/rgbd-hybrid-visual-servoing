@@ -5,16 +5,17 @@ The research source is publicly published at
 Initial GitHub publication was verified on 22 December 2026 at baseline
 `10f6db94109a92605e27a6ac15da0d17815bf464`. The 220-file cleanup was merged
 into `main` on 23 December 2026 at
-`dd4ee038255ae74783a7f98fd11da59c9290d337`. Version **1.0.0**, dated
-23 December 2026, identifies the software and curated research portfolio; see
-the [GitHub Releases page](https://github.com/vedantjaiswal-git/rgbd-hybrid-visual-servoing/releases)
-for published release status.
+`dd4ee038255ae74783a7f98fd11da59c9290d337`. The software and curated research
+portfolio were published as [**v1.0.0 on 23 December 2026**](https://github.com/vedantjaiswal-git/rgbd-hybrid-visual-servoing/releases/tag/v1.0.0).
+The annotated `v1.0.0` tag points to the original release commit
+`ed14371babdf2206b0d4074a85a581e4192a7c49`; subsequent documentation corrections
+do not move that tag.
 
 | Publication item | Current status |
 | --- | --- |
 | GitHub source repository | Public publication completed |
 | RST/institutional publication | Pending; no institutional release or endorsement claimed |
-| Software / research-portfolio version | v1.0.0, 23 December 2026; publication is recorded on GitHub Releases |
+| GitHub software / research-portfolio release | Published v1.0.0, 23 December 2026; annotated tag and GitHub Release available |
 | DOI | No DOI recorded; registration remains a separate future step |
 | Historical installed Robotiq identity | Unresolved provenance limitation; not claimed to match upstream |
 

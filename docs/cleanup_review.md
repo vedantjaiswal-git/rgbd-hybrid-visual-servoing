@@ -63,7 +63,9 @@ evidence bytes, file dispositions and four-column approval register in CI.
 
 ## Validation on 23 December 2026
 
-Run from the actual D: repository using Python 3.12.14 and NumPy 2.3.5.
+The original local validation was run from the actual D: repository using
+Python 3.12.14 and NumPy 2.3.5. Those pre-merge findings are preserved below;
+the CI row records the subsequent successful hosted runs.
 
 | Check | Result |
 | --- | --- |
@@ -74,7 +76,7 @@ Run from the actual D: repository using Python 3.12.14 and NumPy 2.3.5.
 | Source/evidence integrity | 115 baseline AST comparisons, 43 evidence files, 16 numeric configurations and 30 frozen entries verified |
 | Local links/images and syntax | PASS: all 138 local references, 126 Python files and 30 frozen entries; no validation errors/warnings or duplicate-content groups |
 | Package installation | Editable build/install and wheel build/install passed; isolated wheel geometry import passed; Robotiq notice bundled byte-identically |
-| CI | Python 3.10/3.12 workflow paths/commands reviewed and portable commands exercised locally on 3.12; hosted run and 3.10 execution unverified |
+| CI | PASS: hosted Python 3.10 and 3.12 runs completed successfully after merge and on the [v1.0.0 release commit](https://github.com/vedantjaiswal-git/rgbd-hybrid-visual-servoing/actions/runs/51332247725); 31 tests passed on each interpreter, with no skips. No simulator or hardware campaign was run |
 
 The earlier 29-passed/one-skipped preparation result remains historical evidence;
 the counts above are a new run after the targeted correction. Full raw replay, fresh Isaac experiments,
