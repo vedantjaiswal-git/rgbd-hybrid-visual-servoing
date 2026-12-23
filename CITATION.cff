@@ -4,7 +4,8 @@ title: "RGB-D Hybrid Visual Servoing for Robotic Grasping"
 type: software
 repository-code: "https://github.com/vedantjaiswal-git/rgbd-hybrid-visual-servoing"
 url: "https://github.com/vedantjaiswal-git/rgbd-hybrid-visual-servoing"
-version: 0.1.0-rc.1
+version: 1.0.0
+date-released: 2026-12-23
 license: MIT
 authors:
   - family-names: Jaiswal

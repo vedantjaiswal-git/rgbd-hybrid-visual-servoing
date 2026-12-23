@@ -2,14 +2,19 @@
 
 The research source is publicly published at
 [vedantjaiswal-git/rgbd-hybrid-visual-servoing](https://github.com/vedantjaiswal-git/rgbd-hybrid-visual-servoing).
-GitHub publication was verified on 22 December 2026, with published baseline
-`10f6db94109a92605e27a6ac15da0d17815bf464` on `main`.
+Initial GitHub publication was verified on 22 December 2026 at baseline
+`10f6db94109a92605e27a6ac15da0d17815bf464`. The 220-file cleanup was merged
+into `main` on 23 December 2026 at
+`dd4ee038255ae74783a7f98fd11da59c9290d337`. Version **1.0.0**, dated
+23 December 2026, identifies the software and curated research portfolio; see
+the [GitHub Releases page](https://github.com/vedantjaiswal-git/rgbd-hybrid-visual-servoing/releases)
+for published release status.
 
 | Publication item | Current status |
 | --- | --- |
 | GitHub source repository | Public publication completed |
 | RST/institutional publication | Pending; no institutional release or endorsement claimed |
-| Versioned GitHub release | Not issued; version/tag/release requires separate review |
+| Software / research-portfolio version | v1.0.0, 23 December 2026; publication is recorded on GitHub Releases |
 | DOI | No DOI recorded; registration remains a separate future step |
 | Historical installed Robotiq identity | Unresolved provenance limitation; not claimed to match upstream |
 
@@ -110,7 +115,7 @@ and explicit approval. An eventual RST mirror should identify the same reviewed
 commit/tag; it is a separate institutional publication step. A versioned tag,
 GitHub release and DOI each require their own approval/action and are not created
 by local release preparation. The [cleanup review](cleanup_review.md) records
-this branch's scope and validation.
+the historical pre-merge scope and validation.
 
 ## Distribution boundary
 
@@ -133,3 +138,18 @@ No blanket exclusion is made because a file originated at RST. Omitted platform
 assets are not declared proprietary merely by their origin; their specific
 redistribution terms would need to be established before bundling them. See
 [publication scope](publication.md).
+
+## v1.0.0 distribution
+
+This version packages the completed thesis software, engineering documentation,
+curated measurements and approved figures/media. Its validation reproduces
+existing endpoint statistics and checks source/evidence integrity; it does not
+add experiments or demonstrate a new physical success rate. GitHub's automatically
+generated source archives contain only the reviewed repository tree. No private
+thesis archive, restricted institutional material or unapproved raw research data
+is added as a release asset.
+
+A software/research-portfolio release is separate from RST/institutional
+research-data publication and DOI registration. Both remain pending; no DOI or
+institutional release is claimed. The qualified Robotiq source-provenance
+limitation and all existing distribution boundaries continue to apply.

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "visual-servoing-robotic-grasping"
-version = "0.1.0rc1"
+version = "1.0.0"
 description = "Master's thesis research in RGB-D hybrid visual servoing and UR10 grasp positioning"
 readme = "README.md"
 requires-python = ">=3.10"

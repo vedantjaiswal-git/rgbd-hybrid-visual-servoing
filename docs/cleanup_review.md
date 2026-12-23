@@ -1,11 +1,19 @@
-# Cleanup review
+# Pre-merge cleanup review
+
+This is a historical pre-merge audit, not a pending cleanup proposal. The
+**220-file cleanup was merged into `main` on 23 December 2026**, in commit
+`dd4ee038255ae74783a7f98fd11da59c9290d337` (pull request #1). The cleanup branch
+was subsequently deleted. Post-merge GitHub Actions passed on Python 3.10 and
+3.12, with 31 tests passing on each interpreter. The findings below retain their
+pre-merge context; the v1.0.0 release is recorded in the [changelog](../CHANGELOG.md).
 
 ## Scope and baseline
 
-Branch: `cleanup/thesis-portfolio-20261223`. Recoverable main baseline:
-`8c9ed42e96e9c299abf700d5752ef460441bea18`. No commit, merge, push, tag or release. The working tree proposes 220 files;
-the 254-file main baseline and Git index are preserved.
-The original thesis repository and private archive are untouched.
+Historical review branch: `cleanup/thesis-portfolio-20261223`. Recoverable pre-cleanup baseline:
+`8c9ed42e96e9c299abf700d5752ef460441bea18`. At this review stage, no commit, merge, push, tag or release had been made.
+The proposed working tree contained 220 files; the 254-file baseline and index
+were preserved. The merge recorded above completed this proposal.
+The original thesis repository and private archive were not modified.
 
 All 254 baseline files were read: 218 text files, including 138 parsed Python
 files, plus decoded images, extracted figure PDFs and loaded depth arrays. Each
@@ -184,9 +192,9 @@ camera or control behaviour is rewritten. The archive itself is unchanged.
 The local `build/cleanup_audit/complete_review.patch` contains a file-grouped
 unified diff, including untracked replacement files and the recovered worker.
 `build/cleanup_audit/changed_files.csv` lists exact changed paths. These generated
-review artifacts are ignored and are not added to the public repository. The
-index is unchanged; ordinary unstaged Git status shows relocations as deletions
-and untracked replacements until they are staged for rename detection.
+review artifacts are ignored and are not added to the public repository. At the pre-merge review, the
+index was unchanged; unstaged Git status showed relocations as deletions and
+untracked replacements until staging enabled rename detection.
 
 ## Final targeted correction
 
@@ -205,8 +213,9 @@ directory reference; MIT, CC BY 4.0 scope and third-party notices are preserved.
 The workflow is configured for Python 3.10 and 3.12, editable installation,
 NumPy through the project dependency and explicit headless OpenCV. Commands cover
 portable tests (including the new path regression), offline result reproduction,
-cleanup integrity and publication validation. This correction is an uncommitted
-working-tree revision: no hosted Actions success is established for it. Actual
-local execution uses Python 3.12.14 with NumPy 2.3.5 and skips OpenCV integration.
+cleanup integrity and publication validation. At the time of this pre-merge review, the correction was an uncommitted
+working-tree revision and hosted Actions success was not yet established. Local
+execution used Python 3.12.14 with NumPy 2.3.5 and skipped OpenCV integration.
+The subsequent post-merge hosted results are recorded at the top of this document.
 Python 3.10 grammar checks do not establish Python 3.10 runtime execution. No
 simulator, ROS hardware, camera or gripper campaign is run.
